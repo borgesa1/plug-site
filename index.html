@@ -122,7 +122,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .lista h3{font-size:clamp(22px,2.6vw,32px);text-transform:uppercase}
 .lista p{margin:0;opacity:.85}
 .lista em{font-style:normal;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
-.sock{width:56px;height:56px;overflow:visible}.sock .sp{stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:32px 32px}.liga .sp{animation:faisca .5s ease-out}.liga .o{animation:pulso .5s ease-out}@keyframes faisca{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}@keyframes pulso{40%{stroke-width:9}}.p3d .serv,.p3d .serv a{cursor:none}.p3d .lista a:hover,.p3d .lista a:focus-visible{background:#1c1a1a;color:inherit;padding-inline:12px}.p3d .lista a.lig{background:var(--c);color:var(--pr);padding-inline:12px}
+.sock{width:56px;height:56px;overflow:visible}.sock .sp{stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:32px 32px}.sock .pmg{opacity:0;transform:scale(2.3);transform-origin:32px 32px;transition:transform .45s cubic-bezier(.2,.8,.3,1.15),opacity .3s}.lista a.mlig .pmg{opacity:1;transform:scale(1)}.lista a.mlig .pled{stroke:#DCF21C;filter:drop-shadow(0 0 4px #DCF21C);transition:stroke .2s .35s}.lista a.mlig{background:var(--c);color:var(--pr)}.liga .sp{animation:faisca .5s ease-out}.liga .o{animation:pulso .5s ease-out}@keyframes faisca{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}@keyframes pulso{40%{stroke-width:9}}.p3d .serv,.p3d .serv a{cursor:none}.p3d .lista a:hover,.p3d .lista a:focus-visible{background:#1c1a1a;color:inherit;padding-inline:12px}.p3d .lista a.lig{background:var(--c);color:var(--pr);padding-inline:12px}
 .sock .o{fill:none;stroke:currentColor;stroke-width:4}.sock .f{fill:currentColor}
 @media(max-width:760px){.lista a{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}.sock{width:44px;height:44px;grid-row:span 3}.lista em{justify-self:start;margin-top:6px}}
 </style>
@@ -242,7 +242,7 @@ const servs = [
   {t:'SaaS e apps', d:'Da ideia ao produto no ar: painel, login, pagamento recorrente e banco de dados na nuvem.', tag:'do MVP à escala', c:'#F4EEE6'},
   {t:'IA e automação', d:'Diagnóstico de Instagram com IA, gerador de artes e fluxos que tiram trabalho repetido do seu time.', tag:'trabalha 24h', c:'#DCF21C'}
 ];
-const sock = `<svg class="sock" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="32" cy="32" r="28"/><circle class="f" cx="22" cy="28" r="4.5"/><circle class="f" cx="42" cy="28" r="4.5"/><circle class="f" cx="32" cy="41" r="4.5"/><g class="sp"><path d="M32 0v-8M32 64v8M0 32h-8M64 32h8M9 9l-6-6M55 9l6-6M9 55l-6 6M55 55l6 6"/></g></svg>`;
+const sock = `<svg class="sock" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="32" cy="32" r="28"/><circle class="f" cx="22" cy="28" r="4.5"/><circle class="f" cx="42" cy="28" r="4.5"/><circle class="f" cx="32" cy="41" r="4.5"/><g class="sp"><path d="M32 0v-8M32 64v8M0 32h-8M64 32h8M9 9l-6-6M55 9l6-6M9 55l-6 6M55 55l6 6"/></g><g class="pmg"><path d="M32 52v40" stroke="#111010" stroke-width="13" stroke-linecap="round"/><path d="M32 52v40" stroke="#FF5316" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="32" r="25" fill="#171616" stroke="#F4EEE6" stroke-width="2.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2e2b2b" stroke-width="2"/><circle class="pled" cx="32" cy="32" r="14" fill="none" stroke="#3a3a2a" stroke-width="4"/><circle cx="32" cy="32" r="8" fill="#171616" stroke="#2e2b2b" stroke-width="2"/></g></svg>`;
 document.getElementById('lista').innerHTML = servs.map(s => `<li><a href="${wa('Oi, Plug! Quero saber mais sobre ' + s.t.toLowerCase() + '.')}" target="_blank" rel="noopener" style="--c:${s.c}">${sock}<h3>${s.t}</h3><p>${s.d}</p><em>${s.tag}</em></a></li>`).join('');
 
 /* capas: pictogramas pretos sobre cor chapada, no espírito do pôster */
@@ -474,6 +474,20 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
       requestAnimationFrame(loop);
     }
   }
+}
+}
+
+{
+if (!matchMedia('(pointer:fine)').matches) {
+  const rows = [...document.querySelectorAll('.lista a')];
+  const io2 = new IntersectionObserver(es => {
+    for (const e of es) {
+      const a = e.target;
+      if (e.isIntersecting) { a.classList.add('mlig'); a.classList.remove('liga'); setTimeout(() => a.classList.contains('mlig') && a.classList.add('liga'), 380); }
+      else a.classList.remove('mlig', 'liga');
+    }
+  }, {rootMargin:'-42% 0px -42% 0px'});
+  rows.forEach(r => io2.observe(r));
 }
 }
 </script>
