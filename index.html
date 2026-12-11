@@ -103,7 +103,7 @@ nav:not(.s){color:#fff}
 nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 </style>
 <header id="topo" aria-label="Visor de câmera: toque para trocar de cena">
-  <div class="m on" data-n="Filmes de casamento"><video src="img/casamento.mp4" muted loop playsinline autoplay preload="metadata" poster="img/casamento.jpg"></video></div>
+  <div class="m on" data-n="Filmes de casamento"><video id="hv" muted loop playsinline autoplay preload="auto"></video><script>{const v=document.getElementById('hv'),p=matchMedia('(orientation:portrait)').matches;v.poster=p?'img/hero-v.jpg':'img/hero-h.jpg';v.src=p?'img/hero-v.mp4':'img/hero-h.mp4';}</script></div>
   <div class="m" data-n="Documentários"><img src="img/doc.jpg" alt=""></div>
   <div class="m" data-n="Foto de produto"><img src="img/burger.jpg" alt=""></div>
   <div class="vin"></div><div class="flash" id="flash"></div>
