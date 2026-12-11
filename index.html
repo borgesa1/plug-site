@@ -68,25 +68,57 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .s2{grid-column:span 2}
 @media(max-width:760px){.mast{grid-template-columns:minmax(0,1fr)}.mast ul{text-align:left;display:flex;flex-wrap:wrap;gap:4px 16px}.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:auto;grid-auto-flow:dense}.mosaic>*{aspect-ratio:1}.mosaic>.t-lar{aspect-ratio:auto;padding:32px 22px}.t-lar{grid-column:span 2;grid-row:auto}.hide-m{display:none}}
 </style>
-<header class="hero" id="topo"><div class="w">
-  <div class="mast">
-    <div><h1>PLUG</h1><div class="sub">Produções</div></div>
-    <ul><li>Vídeo</li><li>Foto</li><li>Conteúdo</li><li>Sites e apps</li><li>Marcas</li></ul>
-  </div>
-  <div class="mosaic" id="mosaic">
-    <figure><img style="--op:35% 15%" src="img/cinegrafista.jpg" alt="Silhueta de cinegrafista com câmera no estabilizador"></figure>
-    <div class="t-lima g" aria-hidden="true">
-      <svg viewBox="0 0 200 240"><g transform="rotate(14 100 120)"><rect x="62" y="6" width="24" height="64" rx="12" fill="#111010"/><rect x="114" y="6" width="24" height="64" rx="12" fill="#111010"/><path d="M40 62h120v46c0 40-30 72-70 72h-0c-28 0-50-22-50-50z" fill="#111010" transform="translate(10 0)"/><path class="raio" d="M108 82l-32 44h22l-9 32 34-47h-22z" fill="#DCF21C"/><rect x="88" y="176" width="24" height="70" fill="#111010"/></g></svg>
+<style>
+#topo{position:relative;height:100svh;min-height:540px;background:#000;color:#fff;overflow:hidden;touch-action:pan-y;cursor:crosshair;user-select:none}
+#topo .m{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+#topo .m.on{opacity:1}
+#topo .m video,#topo .m img{width:100%;height:100%;object-fit:cover;display:block}
+#topo .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#topo .flash.go{animation:flash .35s ease-out}
+@keyframes flash{0%{opacity:.8}100%{opacity:0}}
+#topo .vin{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55));pointer-events:none}
+.cant{position:absolute;width:38px;height:38px;border:4px solid #fff;pointer-events:none}
+.c1{left:16px;top:82px;border-right:0;border-bottom:0}.c2{right:16px;top:82px;border-left:0;border-bottom:0}.c3{left:16px;bottom:16px;border-right:0;border-top:0}.c4{right:16px;bottom:16px;border-left:0;border-top:0}
+.rec{position:absolute;left:28px;top:94px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.rec i{width:12px;height:12px;border-radius:50%;background:#ff2b2b;animation:rpis 1s steps(1) infinite}
+@keyframes rpis{50%{opacity:0}}
+.tc{position:absolute;right:28px;top:94px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.foco{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border:2px solid var(--lima);border-radius:6px;pointer-events:none;transition:transform .25s ease-out}
+.foco::before,.foco::after{content:"";position:absolute;background:var(--lima)}
+.foco::before{left:50%;top:-10px;width:2px;height:16px;margin-left:-1px}.foco::after{top:50%;left:-10px;height:2px;width:16px;margin-top:-1px}
+.foco.trava{animation:trava .4s}
+@keyframes trava{40%{width:90px;height:90px;margin:-45px 0 0 -45px}}
+.vbase{position:absolute;left:0;right:0;bottom:0;padding:0 28px 40px;display:grid;gap:14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.vbase .in{max-width:1240px;width:100%;margin:0 auto;display:grid;gap:14px}
+.vbase img{width:min(44vw,220px);height:auto}
+.vbase h1{font-size:clamp(32px,7vw,84px);text-transform:uppercase;font-stretch:120%;letter-spacing:-.03em;line-height:.92;max-width:14ch}
+.vbase .cn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.vbase .cn .btn{background:var(--lima);color:var(--pr)}
+.vbase .cn .btn:hover{background:#fff}
+.vbase .dots{display:flex;gap:6px;align-items:center}
+.vbase .dots i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}
+.vbase .dots i.on{background:var(--lima)}
+.vbase .dica{font-size:14px;opacity:.8}
+nav:not(.s){color:#fff}
+nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
+</style>
+<header id="topo" aria-label="Visor de câmera: toque para trocar de cena">
+  <div class="m on" data-n="Filmes de casamento"><video src="img/casamento.mp4" muted loop playsinline autoplay preload="metadata" poster="img/casamento.jpg"></video></div>
+  <div class="m" data-n="Documentários"><img src="img/doc.jpg" alt=""></div>
+  <div class="m" data-n="Foto de produto"><img src="img/burger.jpg" alt=""></div>
+  <div class="vin"></div><div class="flash" id="flash"></div>
+  <i class="cant c1"></i><i class="cant c2"></i><i class="cant c3"></i><i class="cant c4"></i>
+  <div class="rec"><i></i>REC</div><div class="tc" id="tc">00:00:00</div>
+  <div class="foco" id="foco"></div>
+  <div class="vbase"><div class="in">
+    <img src="img/logo-plug.png" alt="Plug Produções">
+    <h1>Conecta ideias em histórias.</h1>
+    <div class="cn">
+      <div><div id="cena">Filmes de casamento</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><span class="dica">&nbsp; Toque pra trocar de cena</span></div></div>
+      <a class="btn wa" data-msg="Oi, Plug! Quero conectar minha ideia. Bora conversar?">Bora conversar</a>
     </div>
-    <figure><img style="--op:60% 50%" src="img/lente.jpg" alt="Lente de câmera em close"></figure>
-    <div class="t-lar g"><h2>Conecta ideias em histórias.</h2><p>Filmes, fotos, conteúdo, sites e apps feitos pra sua marca vender mais.</p><div><a class="btn wa" data-msg="Oi, Plug! Quero conectar minha ideia. Bora conversar?">Bora conversar</a></div></div>
-    <figure><img style="--op:40% 50%" src="img/claquete.jpg" alt="Claquete de cinema"></figure>
-    <div class="t-lil g hide-m" aria-hidden="true"><i></i></div>
-    <figure><img style="--op:40% 25%" src="img/refletor.jpg" alt="Refletor de estúdio"></figure>
-    <figure class="hide-m"><img style="--op:50% 70%" src="img/serra.jpg" alt="Serra ao entardecer"></figure>
-    <figure><img style="--op:55% 45%" src="img/olho.jpg" alt="Olho em close"></figure>
-  </div>
-</div></header>
+  </div></div>
+</header>
 
 <style>
 .estudio{padding:clamp(72px,11vw,140px) 0}
@@ -230,10 +262,34 @@ const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('s', scrollY > 300);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-const mo = document.getElementById('mosaic');
-const setM = (x, y) => { mo.style.setProperty('--mx', x.toFixed(3)); mo.style.setProperty('--my', y.toFixed(3)); };
-mo.addEventListener('pointermove', e => { const r = mo.getBoundingClientRect(); setM((e.clientX - r.left)/r.width*2-1, (e.clientY - r.top)/r.height*2-1); });
-mo.addEventListener('pointerleave', () => setM(0,0));
+const visor = document.getElementById('topo'), foco = document.getElementById('foco'), ms = [...visor.querySelectorAll('.m')], dots = [...document.querySelectorAll('#dots i')];
+const cena = document.getElementById('cena'), flash = document.getElementById('flash'), tc = document.getElementById('tc');
+let ci = 0, mexeu = 0, t0 = performance.now(), vis = true;
+new IntersectionObserver(es => { vis = es[0].isIntersecting; const v = ms[ci].querySelector('video'); if (v) vis ? v.play().catch(() => {}) : v.pause(); }).observe(visor);
+const trocar = (d = 1) => {
+  ms[ci].classList.remove('on'); const v0 = ms[ci].querySelector('video'); if (v0) v0.pause();
+  ci = (ci + d + ms.length) % ms.length; ms[ci].classList.add('on');
+  const v = ms[ci].querySelector('video'); if (v) { v.currentTime = 0; v.play().catch(() => {}); }
+  cena.textContent = ms[ci].dataset.n; dots.forEach((x, i) => x.classList.toggle('on', i === ci));
+  flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+  foco.classList.remove('trava'); void foco.offsetWidth; foco.classList.add('trava');
+};
+const setFoco = (x, y) => { foco.style.transform = `translate(${x}px,${y}px)`; };
+{ const r = visor.getBoundingClientRect(); foco.style.transition = 'none'; setFoco(r.width * .5, r.height * .42); requestAnimationFrame(() => foco.style.transition = ''); }
+visor.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = visor.getBoundingClientRect(); mexeu = performance.now(); setFoco(e.clientX - r.left, e.clientY - r.top); });
+let sx = null, sy = 0;
+visor.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; sx = e.clientX; sy = e.clientY; const r = visor.getBoundingClientRect(); mexeu = performance.now(); setFoco(e.clientX - r.left, e.clientY - r.top); });
+visor.addEventListener('pointercancel', () => { sx = null; });
+visor.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx)) return; trocar(Math.abs(dx) > 40 && dx > 0 ? -1 : 1); });
+const tick = (now) => {
+  if (vis) {
+    const sec = Math.floor((now - t0) / 1000), f = Math.floor(((now - t0) % 1000) / 1000 * 30);
+    tc.textContent = [Math.floor(sec / 60), sec % 60, f].map(n => String(n).padStart(2, '0')).join(':');
+    if (now - mexeu > 2500) { const r = visor.getBoundingClientRect(); setFoco(r.width * (.5 + Math.sin(now / 1700) * .22), r.height * (.42 + Math.cos(now / 2300) * .12)); }
+  }
+  requestAnimationFrame(tick);
+};
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { requestAnimationFrame(tick); setInterval(() => { if (vis && performance.now() - mexeu > 5000) trocar(1); }, 4500); }
 
 const servs = [
   {t:'Social media e tráfego', d:'Planejamento, roteiro, design, reels e anúncio pago no Meta, com leitura de dados todo mês.', tag:'todo mês', c:'#DCF21C'},
@@ -334,7 +390,7 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
     const t = ev.target instanceof Element ? ev.target : null;
     RT = t && t.closest('a,button,summary,.mosaic>*,.card') ? 66 : 40;
     el.classList.toggle('dk', !!(t && t.closest(DARK)));
-    el.classList.toggle('on', !(t && t.closest('.serv')));
+    el.classList.toggle('on', !(t && t.closest('.serv,#topo')));
   }, {passive:true});
   document.addEventListener('pointerleave', () => el.classList.remove('on'));
   document.addEventListener('pointerenter', () => run && el.classList.add('on'));
