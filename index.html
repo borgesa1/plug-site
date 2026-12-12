@@ -163,7 +163,7 @@ nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 .lista h3{font-size:clamp(22px,2.6vw,32px);text-transform:uppercase}
 .lista p{margin:0;opacity:.85}
 .lista em{font-style:normal;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
-.sock{width:56px;height:56px;overflow:visible}.sock .sp{stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:32px 32px}.sock .pmg{opacity:0;transform:scale(2.3);transform-origin:32px 32px;transition:transform .45s cubic-bezier(.2,.8,.3,1.15),opacity .3s}.lista a.mlig .pmg{opacity:1;transform:scale(1)}.lista a.mlig .pled{stroke:#DCF21C;filter:drop-shadow(0 0 4px #DCF21C);transition:stroke .2s .35s}.lista a.mlig{background:var(--c);color:var(--pr)}.liga .sp{animation:faisca .5s ease-out}.liga .o{animation:pulso .5s ease-out}@keyframes faisca{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}@keyframes pulso{40%{stroke-width:9}}.p3d .serv,.p3d .serv a{cursor:none}.p3d .lista a:hover,.p3d .lista a:focus-visible{background:#1c1a1a;color:inherit;padding-inline:12px}.p3d .lista a.lig{background:var(--c);color:var(--pr);padding-inline:12px}
+.sock{width:56px;height:56px;overflow:visible}.sock .sp{stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:32px 32px}.sock .pmg{opacity:0;transform:scale(2.3);transform-origin:32px 32px;transition:transform .45s cubic-bezier(.2,.8,.3,1.15),opacity .3s}.lista a.mlig .pmg{opacity:1;transform:scale(1)}.lista a.mlig .pled{stroke:#DCF21C;filter:drop-shadow(0 0 4px #DCF21C);transition:stroke .2s .35s}.lista a.mlig{background:var(--c);color:var(--pr)}.p3m .sock .pmg{display:none}.p3m .lista a.lig{background:var(--c);color:var(--pr)}.liga .sp{animation:faisca .5s ease-out}.liga .o{animation:pulso .5s ease-out}@keyframes faisca{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}@keyframes pulso{40%{stroke-width:9}}.p3d .serv,.p3d .serv a{cursor:none}.p3d .lista a:hover,.p3d .lista a:focus-visible{background:#1c1a1a;color:inherit;padding-inline:12px}.p3d .lista a.lig{background:var(--c);color:var(--pr);padding-inline:12px}
 .sock .o{fill:none;stroke:currentColor;stroke-width:4}.sock .f{fill:currentColor}
 @media(max-width:760px){.lista a{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}.sock{width:44px;height:44px;grid-row:span 3}.lista em{justify-self:start;margin-top:6px}}
 </style>
@@ -435,7 +435,8 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
 </style>
 <script>
 {
-if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const fine = matchMedia('(pointer:fine)').matches;
   const serv = document.getElementById('servicos');
   let started = false;
   const io = new IntersectionObserver(es => {
@@ -479,9 +480,17 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
     const st = {x:W/2, y:H/2, z:60, yaw:1.05, pitch:0, s:1.5};
     const P = {x:W/2, y:H/2};
     let act = false, row = null, run = false, last = 0;
-    document.body.classList.add('p3d');
+    document.body.classList.add(fine ? 'p3d' : 'p3m');
+    let mobileTarget = null, mRow = null;
+    if (!fine) {
+      let activeRow = null;
+      new IntersectionObserver(es => { act = es[0].isIntersecting; cv.classList.toggle('on', act); if (act && !run) { st.x = W + 60; st.y = H * .45; rope = null; run = true; requestAnimationFrame(loop); } }).observe(serv);
+      const io3 = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) activeRow = e.target; else if (activeRow === e.target) activeRow = null; } }, {rootMargin:'-40% 0px -40% 0px'});
+      document.querySelectorAll('.lista a').forEach(x => io3.observe(x));
+      mobileTarget = () => { mRow = activeRow; if (activeRow) { const b = activeRow.querySelector('.sock').getBoundingClientRect(); P.x = b.left + b.width / 2 + 20 * st.s; P.y = b.top + b.height / 2 + 11 * st.s; } else { P.x = W - 46; P.y = H * .45; } };
+    }
 
-    addEventListener('pointermove', e => {
+    if (fine) addEventListener('pointermove', e => {
       P.x = e.clientX; P.y = e.clientY;
       const t = e.target instanceof Element ? e.target : null;
       const inS = !!(t && t.closest('.serv'));
@@ -495,6 +504,22 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
     const socks = () => [...document.querySelectorAll('.lista .sock')].map(el => { const r = el.getBoundingClientRect(); return {el, a:el.closest('a'), x:r.left + r.width / 2, y:r.top + r.height / 2}; });
     const v = {x:0, y:0};
     function loop(time) {
+      if (mobileTarget) mobileTarget();
+      if (!fine) {
+        v.x = (v.x + (P.x - st.x) * .1) * .7; v.y = (v.y + (P.y - st.y) * .1) * .7; st.x += v.x; st.y += v.y;
+        let dT = Math.hypot(P.x - st.x, P.y - st.y);
+        if (mRow && dT < 18) { st.x = P.x; st.y = P.y; v.x = v.y = 0; dT = 0; }
+        const on = !!mRow && dT === 0;
+        const face = mRow ? Math.max(0, Math.min(1, (220 - dT) / 180)) : 0;
+        st.yaw += ((1.05 - face * .55) - st.yaw) * .12;
+        st.pitch += (face * .32 - st.pitch) * .12;
+        st.z += ((on ? -4 : 50) - st.z) * .15;
+        st.s += ((1.15 - face * .2) - st.s) * .1;
+        plug.position.set(st.x - W / 2, H / 2 - st.y, st.z); plug.scale.setScalar(st.s); plug.rotation.set(st.pitch, st.yaw, 0);
+        const cur = on ? mRow : null;
+        if (cur !== lit) { if (lit) lit.classList.remove('lig', 'liga'); if (cur) cur.classList.add('lig', 'liga'); lit = cur; }
+        ledM.color.setHex(on ? 0xDCF21C : 0x3a3a2a); ledM.emissive.setHex(on ? 0x9fb010 : 0x000000);
+      } else {
       // tomada mais próxima do cursor
       let near = null, nd = 1e9;
       for (const k of socks()) { const d = Math.hypot(P.x - k.x, P.y - k.y); if (d < nd) { nd = d; near = k; } }
@@ -505,6 +530,7 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
       // mola suave: segue o mouse com um leve atraso, sem puxão
       v.x = (v.x + (tx - st.x) * .09) * .72; v.y = (v.y + (ty - st.y) * .09) * .72;
       st.x += v.x; st.y += v.y;
+      if (!fine && near && nd < 1 && Math.hypot(st.x - near.x, st.y - near.y) < 24) { st.x = near.x; st.y = near.y; v.x = v.y = 0; }
       const dS = near ? Math.hypot(st.x - near.x, st.y - near.y) : 1e9;
       const face = Math.max(0, Math.min(1, (R1 - dS) / (R1 - 30)));
       const inSock = dS < 7 && nd < R0;
@@ -513,13 +539,14 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
       const tz = inSock ? -6 : 60 - face * 22;
       st.yaw += (tyaw - st.yaw) * .1; st.pitch += (tp - st.pitch) * .1; st.z += (tz - st.z) * (inSock ? .25 : .12);
       plug.position.set(st.x - W / 2, H / 2 - st.y, st.z);
-      st.s += ((1.5 - face * .42) - st.s) * .1; plug.scale.setScalar(st.s);
+      st.s += ((fine ? 1.5 - face * .42 : 1.05 - face * .3) - st.s) * .1; plug.scale.setScalar(st.s);
       plug.rotation.set(st.pitch, st.yaw, 0);
       const cur = inSock ? near.a : null;
       if (cur !== lit) { if (lit) lit.classList.remove('lig', 'liga'); if (cur) { cur.classList.add('lig', 'liga'); } lit = cur; }
       wasIn = inSock;
       ledM.color.setHex(inSock ? 0xDCF21C : 0x3a3a2a); ledM.emissive.setHex(inSock ? 0x9fb010 : 0x000000);
 
+      }
       plug.updateMatrixWorld(); tail.set(0, 0, 38); plug.localToWorld(tail);
       if (!rope) rope = Array.from({length:N}, (_, i) => { const v = {x:tail.x + i * 6, y:tail.y - i * SEG * .8, z:tail.z}; return {...v, px:v.x, py:v.y, pz:v.z}; });
       for (let i = 1; i < N; i++) { const q = rope[i]; const vx = (q.x - q.px) * .95, vy = (q.y - q.py) * .95, vz = (q.z - q.pz) * .95; q.px = q.x; q.py = q.y; q.pz = q.z; q.x += vx; q.y += vy - .9; q.z += vz + (50 - q.z) * .03; }
@@ -548,6 +575,7 @@ if (!matchMedia('(pointer:fine)').matches) {
   const io2 = new IntersectionObserver(es => {
     for (const e of es) {
       const a = e.target;
+      if (document.body.classList.contains('p3m')) { a.classList.remove('mlig', 'liga'); continue; }
       if (e.isIntersecting) { a.classList.add('mlig'); a.classList.remove('liga'); setTimeout(() => a.classList.contains('mlig') && a.classList.add('liga'), 380); }
       else a.classList.remove('mlig', 'liga');
     }
