@@ -481,13 +481,15 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const P = {x:W/2, y:H/2};
     let act = false, row = null, run = false, last = 0;
     document.body.classList.add(fine ? 'p3d' : 'p3m');
-    let mobileTarget = null, mRow = null;
+    let mobileTarget = null, mRow = null, lastT = 0;
+    const off = {x:0, y:0}, pv = new T.Vector3();
+    const scr = (vx, vy, vz) => { pv.set(vx, vy, vz); plug.localToWorld(pv); pv.project(cam); return {x:(pv.x + 1) / 2 * W, y:(1 - pv.y) / 2 * H}; };
     if (!fine) {
       let activeRow = null;
-      new IntersectionObserver(es => { act = es[0].isIntersecting; cv.classList.toggle('on', act); if (act && !run) { st.x = W + 60; st.y = H * .45; rope = null; run = true; requestAnimationFrame(loop); } }).observe(serv);
+      new IntersectionObserver(es => { act = es[0].isIntersecting; cv.classList.toggle('on', act); if (act && !run) { st.x = W + 60; st.y = scrollY + H * .45; st.z = 55; lastT = 0; rope = null; run = true; requestAnimationFrame(loop); } }).observe(serv);
       const io3 = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) activeRow = e.target; else if (activeRow === e.target) activeRow = null; } }, {rootMargin:'-40% 0px -40% 0px'});
       document.querySelectorAll('.lista a').forEach(x => io3.observe(x));
-      mobileTarget = () => { mRow = activeRow; if (activeRow) { const b = activeRow.querySelector('.sock').getBoundingClientRect(); P.x = b.left + b.width / 2 + 20 * st.s; P.y = b.top + b.height / 2 + 11 * st.s; } else { P.x = W - 46; P.y = H * .45; } };
+      mobileTarget = () => { mRow = activeRow; };
     }
 
     if (fine) addEventListener('pointermove', e => {
@@ -506,16 +508,25 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     function loop(time) {
       if (mobileTarget) mobileTarget();
       if (!fine) {
-        v.x = (v.x + (P.x - st.x) * .1) * .7; v.y = (v.y + (P.y - st.y) * .1) * .7; st.x += v.x; st.y += v.y;
-        let dT = Math.hypot(P.x - st.x, P.y - st.y);
-        if (mRow && dT < 18) { st.x = P.x; st.y = P.y; v.x = v.y = 0; dT = 0; }
-        const on = !!mRow && dT === 0;
-        const face = mRow ? Math.max(0, Math.min(1, (220 - dT) / 180)) : 0;
-        st.yaw += ((1.05 - face * .55) - st.yaw) * .12;
-        st.pitch += (face * .32 - st.pitch) * .12;
-        st.z += ((on ? -4 : 50) - st.z) * .15;
-        st.s += ((1.15 - face * .2) - st.s) * .1;
-        plug.position.set(st.x - W / 2, H / 2 - st.y, st.z); plug.scale.setScalar(st.s); plug.rotation.set(st.pitch, st.yaw, 0);
+        const dt = lastT ? Math.min(.05, (time - lastT) / 1000) : .016; lastT = time;
+        const sy = scrollY, E = (k) => 1 - Math.exp(-dt * k);
+        let tx, ty;
+        if (mRow) { const b = mRow.querySelector('.sock').getBoundingClientRect(); tx = b.left + b.width / 2 + off.x; ty = b.top + b.height / 2 + sy + off.y; }
+        else { tx = W - 46; ty = sy + H * .45; }
+        const solto = Math.max(0, Math.min(1, (st.z + 2) / 40));
+        st.x += (tx - st.x) * E(5.5 * solto); st.y += (ty - st.y) * E(5.5 * solto);
+        const d = Math.hypot(tx - st.x, ty - st.y);
+        const face = mRow ? Math.max(0, Math.min(1, (280 - d) / 240)) : 0;
+        const perto = !!mRow && d < 3;
+        st.yaw += ((1.05 - face * .75) - st.yaw) * E(4.5);
+        st.pitch += (face * .18 - st.pitch) * E(4.5);
+        st.z += ((perto ? -4 : 55) - st.z) * E(perto ? 7 : 4);
+        st.s += ((1.15 - face * .2) - st.s) * E(4);
+        plug.position.set(st.x - W / 2, H / 2 - (st.y - sy), st.z); plug.scale.setScalar(st.s); plug.rotation.set(st.pitch, st.yaw, 0);
+        plug.updateMatrixWorld();
+        const c = scr(0, 0, 0), p = scr(0, 0, -44);
+        off.x = c.x - p.x; off.y = c.y - p.y;
+        const on = perto && st.z < 1;
         const cur = on ? mRow : null;
         if (cur !== lit) { if (lit) lit.classList.remove('lig', 'liga'); if (cur) cur.classList.add('lig', 'liga'); lit = cur; }
         ledM.color.setHex(on ? 0xDCF21C : 0x3a3a2a); ledM.emissive.setHex(on ? 0x9fb010 : 0x000000);
