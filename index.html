@@ -413,7 +413,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
       if (!run) { run = true; requestAnimationFrame(loop); }
       const t = document.elementFromPoint(P.x, P.y);
       el.classList.toggle('dk', !!(t && t.closest(DARK)));
-      el.classList.toggle('on', !(t && t.closest('.serv,#topo')));
+      el.classList.toggle('on', !(t && t.closest('.lista,#topo')));
       clearTimeout(hideT);
     };
     addEventListener('touchstart', onT, {passive:true});
@@ -500,13 +500,13 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const P = {x:W/2, y:H/2};
     let act = false, row = null, run = false, last = 0;
     document.body.classList.add(fine ? 'p3d' : 'p3m');
-    let mobileTarget = null, mRow = null, lastT = 0;
-    const rowsM = [...document.querySelectorAll('.lista a')];
+    let mobileTarget = null, mRow = null, lastT = 0, hidT = 0;
+    const rowsM = [...document.querySelectorAll('.lista a')], listaM = document.getElementById('lista');
     const off = {x:0, y:0}, pv = new T.Vector3();
     const scr = (vx, vy, vz) => { pv.set(vx, vy, vz); plug.localToWorld(pv); pv.project(cam); return {x:(pv.x + 1) / 2 * W, y:(1 - pv.y) / 2 * H}; };
     if (!fine) {
       let activeRow = null;
-      new IntersectionObserver(es => { act = es[0].isIntersecting; cv.classList.toggle('on', act); if (act && !run) { st.x = W + 60; st.y = scrollY + H * .45; st.z = 55; lastT = 0; rope = null; run = true; requestAnimationFrame(loop); } }).observe(serv);
+      new IntersectionObserver(es => { act = es[0].isIntersecting; if (!act) cv.classList.remove('on'); if (act && !run) { st.x = W + 60; st.y = scrollY + H * .45; st.z = 55; lastT = 0; rope = null; run = true; requestAnimationFrame(loop); } }).observe(serv);
       const io3 = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) activeRow = e.target; else if (activeRow === e.target) activeRow = null; } }, {rootMargin:'-40% 0px -40% 0px'});
       document.querySelectorAll('.lista a').forEach(x => io3.observe(x));
       mobileTarget = null;
@@ -529,6 +529,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
       if (mobileTarget) mobileTarget();
       if (!fine) {
         const dt = lastT ? Math.min(.05, (time - lastT) / 1000) : .016; lastT = time;
+        { const L = listaM.getBoundingClientRect(); const vis = L.top < H * .72 && L.bottom > H * .28; cv.classList.toggle('on', vis); if (vis) hidT = 0; else if (!hidT) hidT = time; if (!vis && time - hidT > 300) { rope = null; st.x = W + 70; st.y = scrollY + H * .45; st.z = 55; st.yaw = 1.05; if (lit) { lit.classList.remove('lig', 'liga'); lit = null; } } }
         mRow = null; { const cy = H * .5; let best = 1e9; for (const a of rowsM) { const q = a.getBoundingClientRect(); if (q.bottom < 0 || q.top > H) continue; if (cy >= q.top && cy <= q.bottom) { mRow = a; break; } const dd = Math.abs((q.top + q.bottom) / 2 - cy); if (dd < best && dd < H * .3) { best = dd; mRow = a; } } }
         const sy = scrollY, E = (k) => 1 - Math.exp(-dt * k);
         let tx, ty;
