@@ -376,8 +376,8 @@ document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary
 
 <style>
 .jelly{position:fixed;left:0;top:0;width:320px;height:320px;pointer-events:none;z-index:60;mix-blend-mode:multiply;opacity:0;transition:opacity .35s;will-change:transform}
-.jelly.on{opacity:1}.jelly.dk{mix-blend-mode:screen}
-@media (pointer:coarse),(prefers-reduced-motion:reduce){.jelly{display:none}}
+.jelly.on{opacity:1}.jelly.dk{mix-blend-mode:screen}.jelly.tch,.jelly.tch.dk{mix-blend-mode:normal}.jelly.tch.on{opacity:.9}
+@media (prefers-reduced-motion:reduce){.jelly{display:none}}
 </style>
 <svg class="jelly" id="jelly" viewBox="0 0 320 320" aria-hidden="true">
   <defs><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="11"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10"/></filter></defs>
@@ -386,14 +386,15 @@ document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary
 <script>
 {
 const el = document.getElementById('jelly');
-if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+const touch = !matchMedia('(pointer:fine)').matches;
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const e0 = document.getElementById('j0'), es = [1,2,3].map(i => document.getElementById('j' + i));
   const P = {x:innerWidth/2, y:innerHeight/2};
   const m = {x:P.x, y:P.y, vx:0, vy:0};
   const tr = [{x:P.x,y:P.y,r:30,k:.32},{x:P.x,y:P.y,r:22,k:.26},{x:P.x,y:P.y,r:15,k:.2}];
-  let R = 40, RT = 40, run = false;
+  let R = touch ? 30 : 40, RT = R, run = false, hideT = 0, lsy = scrollY;
   const DARK = '.serv,footer,.t-pr,.nums div:last-child,.passos li:last-child';
-  addEventListener('pointermove', ev => {
+  if (!touch) addEventListener('pointermove', ev => {
     P.x = ev.clientX; P.y = ev.clientY;
     if (!run) { run = true; m.x = P.x; m.y = P.y; tr.forEach(t => { t.x = P.x; t.y = P.y; }); el.classList.add('on'); requestAnimationFrame(loop); }
     const t = ev.target instanceof Element ? ev.target : null;
@@ -403,13 +404,31 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
   }, {passive:true});
   document.addEventListener('pointerleave', () => el.classList.remove('on'));
   document.addEventListener('pointerenter', () => run && el.classList.add('on'));
+  if (touch) {
+    el.classList.add('tch');
+    const onT = ev => {
+      const f = ev.touches[0]; if (!f) return;
+      P.x = f.clientX; P.y = f.clientY;
+      if (ev.type === 'touchstart' || !run) { m.x = P.x; m.y = P.y; m.vx = m.vy = 0; tr.forEach(t => { t.x = P.x; t.y = P.y; }); }
+      if (!run) { run = true; requestAnimationFrame(loop); }
+      const t = document.elementFromPoint(P.x, P.y);
+      el.classList.toggle('dk', !!(t && t.closest(DARK)));
+      el.classList.toggle('on', !(t && t.closest('.serv,#topo')));
+      clearTimeout(hideT);
+    };
+    addEventListener('touchstart', onT, {passive:true});
+    addEventListener('touchmove', onT, {passive:true});
+    addEventListener('touchend', () => { clearTimeout(hideT); hideT = setTimeout(() => el.classList.remove('on'), 900); }, {passive:true});
+  }
   const cl = (v, a) => Math.max(-a, Math.min(a, v));
   function loop(time) {
     m.vx = (m.vx + (P.x - m.x) * .16) * .74;
     m.vy = (m.vy + (P.y - m.y) * .16) * .74;
     m.x += m.vx; m.y += m.vy;
     R += (RT - R) * .12;
-    const sp = Math.hypot(m.vx, m.vy), ang = Math.atan2(m.vy, m.vx) * 180 / Math.PI;
+    const sv = touch ? scrollY - lsy : 0; lsy = scrollY;
+    const vx = m.vx, vy = m.vy + sv * .8;
+    const sp = Math.hypot(vx, vy), ang = Math.atan2(vy, vx) * 180 / Math.PI;
     const wob = 1 + .05 * Math.sin(time / 260) ;
     const st = Math.min(sp * .022, .6);
     e0.setAttribute('rx', R * wob * (1 + st));
@@ -417,7 +436,7 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
     e0.setAttribute('transform', `rotate(${ang} 160 160)`);
     let px = m.x, py = m.y;
     tr.forEach((t, i) => {
-      t.x += (px - t.x) * t.k; t.y += (py - t.y) * t.k;
+      t.x += (px - t.x) * t.k; t.y += (py - t.y) * t.k + sv * (i + 1) * .25;
       const dx = cl(t.x - m.x, 120), dy = cl(t.y - m.y, 120);
       es[i].setAttribute('cx', 160 + dx); es[i].setAttribute('cy', 160 + dy);
       es[i].setAttribute('r', t.r * (R / 40));
