@@ -482,6 +482,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     let act = false, row = null, run = false, last = 0;
     document.body.classList.add(fine ? 'p3d' : 'p3m');
     let mobileTarget = null, mRow = null, lastT = 0;
+    const rowsM = [...document.querySelectorAll('.lista a')];
     const off = {x:0, y:0}, pv = new T.Vector3();
     const scr = (vx, vy, vz) => { pv.set(vx, vy, vz); plug.localToWorld(pv); pv.project(cam); return {x:(pv.x + 1) / 2 * W, y:(1 - pv.y) / 2 * H}; };
     if (!fine) {
@@ -489,7 +490,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
       new IntersectionObserver(es => { act = es[0].isIntersecting; cv.classList.toggle('on', act); if (act && !run) { st.x = W + 60; st.y = scrollY + H * .45; st.z = 55; lastT = 0; rope = null; run = true; requestAnimationFrame(loop); } }).observe(serv);
       const io3 = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) activeRow = e.target; else if (activeRow === e.target) activeRow = null; } }, {rootMargin:'-40% 0px -40% 0px'});
       document.querySelectorAll('.lista a').forEach(x => io3.observe(x));
-      mobileTarget = () => { mRow = activeRow; };
+      mobileTarget = null;
     }
 
     if (fine) addEventListener('pointermove', e => {
@@ -509,6 +510,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
       if (mobileTarget) mobileTarget();
       if (!fine) {
         const dt = lastT ? Math.min(.05, (time - lastT) / 1000) : .016; lastT = time;
+        mRow = null; { const cy = H * .5; let best = 1e9; for (const a of rowsM) { const q = a.getBoundingClientRect(); if (q.bottom < 0 || q.top > H) continue; if (cy >= q.top && cy <= q.bottom) { mRow = a; break; } const dd = Math.abs((q.top + q.bottom) / 2 - cy); if (dd < best && dd < H * .3) { best = dd; mRow = a; } } }
         const sy = scrollY, E = (k) => 1 - Math.exp(-dt * k);
         let tx, ty;
         if (mRow) { const b = mRow.querySelector('.sock').getBoundingClientRect(); tx = b.left + b.width / 2 + off.x; ty = b.top + b.height / 2 + sy + off.y; }
@@ -524,7 +526,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         st.s += ((1.15 - face * .2) - st.s) * E(4);
         plug.position.set(st.x - W / 2, H / 2 - (st.y - sy), st.z); plug.scale.setScalar(st.s); plug.rotation.set(st.pitch, st.yaw, 0);
         plug.updateMatrixWorld();
-        const c = scr(0, 0, 0), p = scr(0, 0, -44);
+        const c = scr(0, 0, 0), p = scr(0, 0, 12);
         off.x = c.x - p.x; off.y = c.y - p.y;
         const on = perto && st.z < 1;
         const cur = on ? mRow : null;
