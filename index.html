@@ -342,7 +342,7 @@ const filtros = [['all','Todos'],['social','Social media'],['audio','Vídeo e fo
 const chips = document.getElementById('chips'), grid = document.getElementById('grid');
 const cover = t => t.vid ? `<video src="${t.vid}" poster="${t.img}" muted loop playsinline autoplay preload="metadata" aria-label="Trecho de filme de casamento"></video>` : t.img ? `<img src="${t.img}" alt="" loading="lazy">${t.play?'<i class="play"></i>':''}` : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[t.art](t.c)}</svg>`;
 const draw = f => {
-  grid.innerHTML = trab.filter(t => f==='all' || t.f===f).map(t => `<article class="card"><span class="art${t.vid||t.img||['vit','dio','dioc'].includes(t.art)?'':' g'}">${cover(t)}</span><div class="tx">${t.cat?`<span class="meta">${t.cat}</span>`:''}<h3>${t.n}</h3><p>${t.d}</p>${(t.url||t.waTxt)?`<a class="ver" href="${t.waTxt?wa(t.waTxt):t.url}" target="_blank" rel="noopener">${t.ver||'Ver no ar ↗'}</a>`:`<span class="st">${t.st||''}</span>`}</div></article>`).join('');
+  grid.innerHTML = trab.filter(t => f==='all' || t.f===f).map(t => `<article class="card"><span class="art${t.vid||t.img||['vit','dio','dioc'].includes(t.art)?'':' g'}">${cover(t)}</span><div class="tx"><span class="meta"${t.cat?'':' aria-hidden="true"'}>${t.cat||'&nbsp;'}</span><h3>${t.n}</h3><p>${t.d}</p>${(t.url||t.waTxt)?`<a class="ver" href="${t.waTxt?wa(t.waTxt):t.url}" target="_blank" rel="noopener">${t.ver||'Ver no ar ↗'}</a>`:`<span class="st">${t.st||''}</span>`}</div></article>`).join('');
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) for (const v of grid.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); }
   for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.f===f);
 };
@@ -395,7 +395,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const m = {x:P.x, y:P.y, vx:0, vy:0};
   const tr = [{x:P.x,y:P.y,r:30,k:.32},{x:P.x,y:P.y,r:22,k:.26},{x:P.x,y:P.y,r:15,k:.2}];
   let R = touch ? 26 : 22, RT = R, run = false, hideT = 0, lsy = scrollY;
-  const DARK = '.serv,footer,.t-pr,.nums div:last-child,.passos li:last-child';
+  const DARK = '.serv,footer,.t-pr,.nums div:last-child,.passos li:last-child,.btn,#chips button[aria-pressed=true]';
   if (!touch) addEventListener('pointermove', ev => {
     P.x = ev.clientX; P.y = ev.clientY;
     if (!run) { run = true; m.x = P.x; m.y = P.y; tr.forEach(t => { t.x = P.x; t.y = P.y; }); el.classList.add('on'); requestAnimationFrame(loop); }
@@ -574,7 +574,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
       const tz = inSock ? -6 : 60 - face * 22;
       st.yaw += (tyaw - st.yaw) * .1; st.pitch += (tp - st.pitch) * .1; st.z += (tz - st.z) * (inSock ? .25 : .12);
       plug.position.set(st.x - W / 2, H / 2 - st.y, st.z);
-      st.s += ((fine ? 1.5 - face * .42 : 1.05 - face * .3) - st.s) * .1; plug.scale.setScalar(st.s);
+      st.s += ((fine ? 1.15 - face * .1 : 1.05 - face * .3) - st.s) * .1; plug.scale.setScalar(st.s);
       plug.rotation.set(st.pitch, st.yaw, 0);
       const cur = inSock ? near.a : null;
       if (cur !== lit) { if (lit) lit.classList.remove('lig', 'liga'); if (cur) { cur.classList.add('lig', 'liga'); } lit = cur; }
