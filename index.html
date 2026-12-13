@@ -82,6 +82,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 #topo .m{position:absolute;inset:0;opacity:0;transition:opacity .5s}
 #topo .m.on{opacity:1}
 #topo .m video,#topo .m img{width:100%;height:100%;object-fit:cover;display:block}
+#topo .m .bg{display:none}
+@media (min-aspect-ratio:1/1){#topo .m.still .bg{display:block;position:absolute;inset:0;filter:blur(36px) brightness(.5);transform:scale(1.15)}#topo .m.still .fg{position:relative;object-fit:contain}#topo .m.fade .fg{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 50vh),#000 calc(50% - 50vh + 90px),#000 calc(50% + 50vh - 90px),transparent calc(50% + 50vh));mask-image:linear-gradient(90deg,transparent calc(50% - 50vh),#000 calc(50% - 50vh + 90px),#000 calc(50% + 50vh - 90px),transparent calc(50% + 50vh))}}
 #topo .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #topo .flash.go{animation:flash .35s ease-out}
 @keyframes flash{0%{opacity:.8}100%{opacity:0}}
@@ -113,8 +115,8 @@ nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 </style>
 <header id="topo" aria-label="Visor de câmera: toque para trocar de cena">
   <div class="m on" data-n="Filmes de casamento"><video id="hv" muted loop playsinline autoplay preload="auto"></video><script>{const v=document.getElementById('hv'),p=matchMedia('(orientation:portrait)').matches;v.poster=p?'img/hero-v.jpg':'img/hero-h.jpg';v.src=p?'img/hero-v.mp4':'img/hero-h.mp4';}</script></div>
-  <div class="m" data-n="Documentários"><img src="img/doc.jpg" alt=""></div>
-  <div class="m" data-n="Foto de produto"><img src="img/burger.jpg" alt=""></div>
+  <div class="m still" data-n="Documentários"><img class="bg" src="img/doc-hd.jpg" alt=""><img class="fg" src="img/doc-hd.jpg" alt="" style="object-position:56% 40%"></div>
+  <div class="m still fade" data-n="Foto de produto" style="background:radial-gradient(ellipse at 50% 40%,#3d4049,#17181c 75%)"><img class="fg" src="img/burger-sq.jpg" alt=""></div>
   <div class="vin"></div><div class="flash" id="flash"></div>
   <i class="cant c1"></i><i class="cant c2"></i><i class="cant c3"></i><i class="cant c4"></i>
   <div class="rec"><i></i>REC</div><div class="tc" id="tc">00:00:00</div>
