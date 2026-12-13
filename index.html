@@ -402,7 +402,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const t = ev.target instanceof Element ? ev.target : null;
     RT = t && t.closest('a,button,summary,.card') ? 34 : 22;
     el.classList.toggle('dk', !!(t && t.closest(DARK)));
-    el.classList.toggle('on', !(t && t.closest('.serv,#topo')));
+    el.classList.toggle('on', !(t && t.closest('.serv,#topo,.btn')));
   }, {passive:true});
   document.addEventListener('pointerleave', () => el.classList.remove('on'));
   document.addEventListener('pointerenter', () => run && el.classList.add('on'));
