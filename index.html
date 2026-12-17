@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZCCCF45"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plug Produções | Portfólio</title>
@@ -697,6 +704,18 @@ if (!matchMedia('(pointer:fine)').matches) {
   rows.forEach(r => io2.observe(r));
 }
 }
+
+/* Analytics: cada clique para o WhatsApp vira um lead, com o nome do botão e a seção */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+  if (!a || typeof gtag !== 'function') return;
+  const sec = a.closest('section,header,footer,nav');
+  gtag('event', 'clique_whatsapp', {
+    botao: (a.textContent || '').replace(/\s+/g,' ').trim().slice(0,80) || 'WhatsApp',
+    secao: sec ? (sec.id || sec.className || sec.tagName).toString().split(' ')[0] : 'pagina',
+    link_url: a.href
+  });
+}, true);
 </script>
 </body>
 </html>
