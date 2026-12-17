@@ -228,24 +228,42 @@ nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 .fala{padding:clamp(56px,7vw,96px) 0;overflow:hidden}
 .fala h2{max-width:18ch;margin-bottom:clamp(36px,5vw,64px)}
 .fala h2 .mk{background:var(--lima);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.baloes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
-.baloes li{display:flex;flex-direction:column;gap:12px}
-.baloes li:nth-child(1){transform:rotate(-2deg)}
-.baloes li:nth-child(2){transform:rotate(1.6deg);margin-top:72px}
-.baloes li:nth-child(3){transform:rotate(-1deg);margin-top:20px}
-.balao{position:relative;background:#fff;color:var(--pr);border-radius:22px 22px 22px 6px;padding:22px 24px;font-size:clamp(19px,1.8vw,24px);font-weight:600;line-height:1.3;box-shadow:0 10px 28px rgba(17,16,16,.12),0 2px 6px rgba(17,16,16,.06);margin:0}
-.balao::after{content:"";position:absolute;left:-9px;bottom:0;width:18px;height:18px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
-@media(max-width:820px){.baloes{grid-template-columns:minmax(0,1fr);gap:28px;max-width:520px}
-.baloes li:nth-child(n){transform:none;margin-top:0}
-.baloes li:nth-child(2){padding-left:12%}}
+.baloes{list-style:none;margin:0;padding:0;columns:3;column-gap:clamp(20px,3vw,40px)}
+.baloes li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;break-inside:avoid;margin:0 0 clamp(26px,3.4vw,44px)}
+.baloes li:nth-child(4n+1){transform:rotate(-2deg)}
+.baloes li:nth-child(4n+2){transform:rotate(1.6deg)}
+.baloes li:nth-child(4n+3){transform:rotate(-1deg)}
+.baloes li:nth-child(4n){transform:rotate(1deg)}
+.balao{position:relative;background:#fff;color:var(--pr);border-radius:22px 22px 22px 6px;padding:18px 22px;font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.3;box-shadow:0 10px 28px rgba(17,16,16,.12),0 2px 6px rgba(17,16,16,.06);margin:0}
+.balao.lg{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.45}
+.balao:not(:last-child){border-radius:22px 22px 22px 22px}
+.balao:last-child::after{content:"";position:absolute;left:-9px;bottom:0;width:18px;height:18px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.mais-baloes{display:none}
+@media(max-width:980px){.baloes{columns:2}}
+@media(max-width:620px){.baloes{columns:1;max-width:520px}
+.baloes li:nth-child(2){margin-top:0}
+.baloes li:nth-child(even){padding-left:10%}
+.baloes.fechado li:nth-child(n+7){display:none}
+.mais-baloes{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--pr);background:transparent;color:var(--pr);font:inherit;font-weight:800;font-size:15px;border-radius:999px;cursor:pointer}
+.baloes:not(.fechado)+.mais-baloes{display:none}}
 </style>
 <section class="fala" id="depoimentos"><div class="w">
   <h2>Eu prefiro deixar <span class="mk">quem viveu falar.</span></h2>
-  <ul class="baloes">
+  <ul class="baloes fechado" id="baloes">
     <li><p class="balao">Não paro de assistir 🥹🥹🥹</p></li>
+    <li><p class="balao lg">Assistimos ao vídeo do nosso casamento e estamos completamente apaixonados! Revivemos cada instante daquele dia tão especial, o sorriso que eu vesti no altar voltou ao meu rosto hoje. Somos imensamente gratos pelo trabalho de vocês. Vocês eternizaram um momento que jamais queremos esquecer. Desejamos que conquistem o mundo, porque o olhar e a sensibilidade de vocês são realmente diferenciais. 🤍💍🙏</p></li>
     <li><p class="balao">Acabei de ver o vídeo 🥹 Ficou perfeito 😍😍😍</p></li>
+    <li><p class="balao">MEEEEU DEUS</p><p class="balao">Eu amei</p><p class="balao">Ficou perfeito</p></li>
+    <li><p class="balao">Gabriel, amamos o vídeo. Ficou perfeito! Muito obrigado. O vídeo mais lindo que já vimos. 😍😍😍😍😍😍😍😍😍😍</p><p class="balao">Vou assistir mais mil vezes</p><p class="balao">Vcs foram invisíveis e conseguiram pegar cada detalhe</p></li>
+    <li><p class="balao">Incrível vejo e revivo tudo! Mais uma vez obrigada 🥹❤️</p></li>
     <li><p class="balao">Muito obrigada por registrar esse momento tão especial, ver o vídeo nos fizemos voltar no tempo</p></li>
+    <li><p class="balao">Nós assistimos aqui agora</p><p class="balao">Amamos 😍😍😍❤️❤️❤️</p><p class="balao">Ficou perfeito</p><p class="balao">Muito bom mesmo! Obrigada pelo excelente trabalho que realizaram no nosso grande dia! Parabéns</p></li>
+    <li><p class="balao">Inté chorei</p><p class="balao">Ficou maravilhoso</p></li>
+    <li><p class="balao">Vcs fizeram diferença no nosso dia mais especial da nossa vida ❤️❤️❤️ desejo muitas bençãos pra vcs</p></li>
+    <li><p class="balao">Ficou perfeitooo</p><p class="balao">Amei amei</p></li>
+    <li><p class="balao">Nossa mas ficou lindo em</p><p class="balao">Mt obgda viu</p></li>
   </ul>
+  <button type="button" class="mais-baloes" onclick="document.getElementById('baloes').classList.remove('fechado')">Ver mais recados</button>
 </div></section>
 
 <style>
