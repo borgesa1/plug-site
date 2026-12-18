@@ -227,10 +227,31 @@ nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="trab" id="trabalhos"><div class="w">
-  <div class="top"><h2>Já tá na tomada</h2><div class="chips" id="chips" role="group" aria-label="Filtrar trabalhos"></div></div>
-  <div class="grid" id="grid"></div>
-</div></section>
+<link rel="stylesheet" href="componentes/circular-carousel.css">
+<style>
+.tomada{background:var(--cr);color:var(--pr);padding:clamp(56px,7vw,96px) 0 clamp(28px,4vw,48px);overflow:hidden}
+.tomada .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.tomada .top p{margin:0;max-width:36ch;opacity:.75}
+.tomada .palco{position:relative;width:100%;height:clamp(560px,calc(100svh - 90px),720px);margin-top:clamp(4px,1.5vw,16px)}
+.tomada .circular-carousel__caption{bottom:8px}
+.tomada .circular-carousel__title{gap:6px;max-width:560px}
+.tomada .circular-carousel__title h3{font-size:clamp(22px,2.4vw,30px);text-transform:uppercase}
+.tomada .circular-carousel__title .cat{font-weight:700;font-size:14px;background:var(--lima);padding:2px 8px}
+.tomada .circular-carousel__title p{margin:2px 0 0;font-size:15px;line-height:1.45;opacity:.8;max-width:48ch}
+.tomada .circular-carousel__title .ver{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;border:0;background:var(--pr);color:var(--cr);cursor:pointer;transition:background .2s,color .2s}
+.tomada .circular-carousel__title .ver:hover{background:var(--lar);color:var(--pr)}
+.tomada .circular-carousel__title .st{margin-top:10px;font-weight:800;font-size:14px;opacity:.55}
+.tomada .circular-carousel__count{font-weight:800;font-size:13px;opacity:.55;margin-top:6px}
+.tomada .circular-carousel:focus-visible{box-shadow:inset 0 0 0 3px var(--lar)}
+@media(max-width:600px){.tomada .palco{height:600px}.tomada .circular-carousel__title p{font-size:14px}}
+</style>
+<section class="tomada" id="trabalhos"><div class="w">
+  <div class="top"><h2>Já tá na tomada</h2><p>Arrasta pro lado pra ver os trabalhos. Toca no da frente pra abrir.</p></div>
+</div>
+  <div class="palco" id="tomadaPalco"></div>
+</section>
+<script src="componentes/circular-carousel.js"></script>
+
 
 <style>
 .fala{padding:clamp(56px,7vw,96px) 0;overflow:hidden}
@@ -400,39 +421,36 @@ const A = {
   burger:c=>`<rect width="400" height="300" fill="${c}"/><path d="M110 140c0-64 180-64 180 0z" fill="${K}"/><rect x="100" y="152" width="200" height="22" fill="${K}"/><rect x="100" y="186" width="200" height="14" fill="${K}"/><path d="M110 212h180c0 26-22 36-42 36h-96c-20 0-42-10-42-36z" fill="${K}"/>`
 };
 const trab = [
-  {n:'Vitrine Pecuária', cat:'SaaS · 2026', f:'dev', d:'Vitrine online e catálogo de leilão pra criadores de gado, com painel do criador e assinatura anual.', url:'https://vitrinepecuaria.com.br', art:'vit'},
-  {n:'DIO Insight Engine', cat:'SaaS e IA · 2026', f:'dev', d:'Raio-x de Instagram com IA: nota do perfil, comparação com concorrentes e estratégia pronta em PDF.', st:'Uso interno', art:'dio'},
-  {n:'DIO Creative', cat:'IA e automação · 2026', f:'dev', d:'Gerador de artes e carrosséis que nasce do relatório estratégico de cada cliente.', st:'Uso interno', art:'dioc'},
-  {n:'Cardápio digital Branco Burger', cat:'Site e sistema · projeto conceito', f:'dev', d:'Cardápio animado criado pra Branco Burger com as fotos da Plug: o cliente monta o pedido, manda no WhatsApp e a loja recebe num painel próprio.', url:'https://claude.ai/artifact/QYGa3yP81MNcWmTJNVSdRr', ver:'Ver o cardápio ↗', img:'img/cardapio.jpg'},
-  {n:'Social media', cat:'Instagram, TikTok e tráfego pago', f:'social', d:'Roteiro, reels, design e anúncio pra marcas da região. Já levamos perfil de cerca de 5 mil pra quase 14 mil seguidores, com posts passando de 1 milhão de visualizações.', art:'phone', c:'#DCF21C', waTxt:'Oi, Plug! Quero um orçamento de social media pra minha empresa.', ver:'Pedir orçamento ↗'},
-  {n:'Filmes de casamento', cat:'Vídeo', f:'audio', d:'Casamentos e pré-weddings contados como cinema, do making of à carta lida pela noiva.', img:'img/casamento.jpg', vid:'img/casamento.mp4', waTxt:'Oi, Plug! Quero saber sobre o filme do meu casamento. A data é ', ver:'Orçar meu casamento ↗'},
-  {n:'Branco Burger', cat:'Foto de produto', f:'audio', d:'Fotos de produto da hamburgueria pra cardápio, redes e delivery.', url:'https://www.instagram.com/p/DSYECeuCaba/', ver:'Ver no Instagram ↗', img:'img/burger.jpg'},
-  {n:'Ensaios corporativos', cat:'Foto · Aline Guimarães Centro Estético', f:'audio', d:'Retratos da equipe e da marca pra site, redes e anúncios. Luz de estúdio, direção de pose e a cara de quem faz o negócio.', gal:['7229','7538','7208','7258','7300','7348'], waTxt:'Oi, Plug! Quero um ensaio corporativo pra minha empresa.', ver:'Quero um ensaio assim ↗'},
-  {n:'Documentários', cat:'', f:'audio', d:'Documentário produzido pela Plug, do roteiro à finalização.', url:'https://www.youtube.com/watch?v=ROD1DvI3HHs&t=95s', ver:'Assistir no YouTube ↗', img:'img/doc.jpg', play:true},
+  {n:'Vitrine Pecuária', cat:'SaaS · 2026', f:'dev', d:'Vitrine online e catálogo de leilão pra criadores de gado, com painel do criador e assinatura anual.', url:'https://vitrinepecuaria.com.br', art:'vit', capa:'img/tomada-vit.jpg'},
+  {n:'DIO Insight Engine', cat:'SaaS e IA · 2026', f:'dev', d:'Raio-x de Instagram com IA: nota do perfil, comparação com concorrentes e estratégia pronta em PDF.', st:'Uso interno', art:'dio', capa:'img/tomada-dio.jpg'},
+  {n:'DIO Creative', cat:'IA e automação · 2026', f:'dev', d:'Gerador de artes e carrosséis que nasce do relatório estratégico de cada cliente.', st:'Uso interno', art:'dioc', capa:'img/tomada-dioc.jpg'},
+  {n:'Cardápio digital Branco Burger', cat:'Site e sistema · projeto conceito', f:'dev', d:'Cardápio animado criado pra Branco Burger com as fotos da Plug: o cliente monta o pedido, manda no WhatsApp e a loja recebe num painel próprio.', url:'https://claude.ai/artifact/QYGa3yP81MNcWmTJNVSdRr', ver:'Ver o cardápio ↗', img:'img/cardapio.jpg', capa:'img/cardapio.jpg'},
+  {n:'Social media', cat:'Instagram, TikTok e tráfego pago', f:'social', d:'Roteiro, reels, design e anúncio pra marcas da região. Já levamos perfil de cerca de 5 mil pra quase 14 mil seguidores, com posts passando de 1 milhão de visualizações.', art:'phone', c:'#DCF21C', waTxt:'Oi, Plug! Quero um orçamento de social media pra minha empresa.', ver:'Pedir orçamento ↗', capa:'img/tomada-phone.jpg'},
+  {n:'Filmes de casamento', cat:'Vídeo', f:'audio', d:'Casamentos e pré-weddings contados como cinema, do making of à carta lida pela noiva.', img:'img/casamento.jpg', vid:'img/casamento.mp4', waTxt:'Oi, Plug! Quero saber sobre o filme do meu casamento. A data é ', ver:'Orçar meu casamento ↗', capa:'img/hero-v.jpg'},
+  {n:'Branco Burger', cat:'Foto de produto', f:'audio', d:'Fotos de produto da hamburgueria pra cardápio, redes e delivery.', url:'https://www.instagram.com/p/DSYECeuCaba/', ver:'Ver no Instagram ↗', img:'img/burger.jpg', capa:'img/burger-sq.jpg'},
+  {n:'Ensaios corporativos', cat:'Foto · Aline Guimarães Centro Estético', f:'audio', d:'Retratos da equipe e da marca pra site, redes e anúncios. Luz de estúdio, direção de pose e a cara de quem faz o negócio.', gal:['7229','7538','7208','7258','7300','7348'], waTxt:'Oi, Plug! Quero um ensaio corporativo pra minha empresa.', ver:'Ver o ensaio', capa:'img/ensaio/7538.webp', pos:'50% 20%'},
+  {n:'Documentários', cat:'', f:'audio', d:'Documentário produzido pela Plug, do roteiro à finalização.', url:'https://www.youtube.com/watch?v=ROD1DvI3HHs&t=95s', ver:'Assistir no YouTube ↗', img:'img/doc.jpg', play:true, capa:'img/doc-hd.jpg'},
 ];
-const filtros = [['all','Todos'],['social','Social media'],['audio','Vídeo e foto'],['dev','Sites, SaaS e IA']];
-const chips = document.getElementById('chips'), grid = document.getElementById('grid');
-const cover = t => t.gal ? `<span class="gal" data-gal>${t.gal.map((g,i)=>`<img src="img/ensaio/${g}-p.webp" alt="${i?'':'Ensaio corporativo da equipe da Aline Guimarães Centro Estético'}" loading="lazy" class="${i?'':'on'}" style="object-position:50% ${['7229','7208'].includes(g)?'40%':'20%'}">`).join('')}<button type="button" class="gal-ver" data-abre>Ver o ensaio <b>${t.gal.length} fotos</b></button></span>` : t.vid ? `<video src="${t.vid}" poster="${t.img}" muted loop playsinline autoplay preload="metadata" aria-label="Trecho de filme de casamento"></video>` : t.img ? `<img src="${t.img}" alt="" loading="lazy">${t.play?'<i class="play"></i>':''}` : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[t.art](t.c)}</svg>`;
-const draw = f => {
-  grid.innerHTML = trab.filter(t => f==='all' || t.f===f).map(t => `<article class="card"><span class="art${t.gal||t.vid||t.img||['vit','dio','dioc'].includes(t.art)?'':' g'}">${cover(t)}</span><div class="tx"><span class="meta"${t.cat?'':' aria-hidden="true"'}>${t.cat||'&nbsp;'}</span><h3>${t.n}</h3><p>${t.d}</p>${(t.url||t.waTxt)?`<a class="ver" href="${t.waTxt?wa(t.waTxt):t.url}" target="_blank" rel="noopener">${t.ver||'Ver no ar ↗'}</a>`:`<span class="st">${t.st||''}</span>`}</div></article>`).join('');
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) for (const v of grid.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); }
-  for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.f===f);
-};
-chips.innerHTML = filtros.map(([k,l]) => `<button type="button" data-f="${k}">${l}</button>`).join('');
-chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.f); });
-draw('all');
-
-/* ensaio: troca as fotos sozinho quando o card aparece; botão abre a galeria */
-const galIO = new IntersectionObserver(es => es.forEach(e => { const g = e.target; clearInterval(g._t); if (e.isIntersecting && !matchMedia('(prefers-reduced-motion:reduce)').matches) g._t = setInterval(() => { const ims = g.querySelectorAll('img'); const i = [...ims].findIndex(x => x.classList.contains('on')); ims[i].classList.remove('on'); ims[(i+1)%ims.length].classList.add('on'); }, 2600); }), {threshold:.4});
-const ligaGal = () => grid.querySelectorAll('[data-gal]').forEach(g => galIO.observe(g));
-ligaGal(); chips.addEventListener('click', () => setTimeout(ligaGal));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const destino = t => t.waTxt ? wa(t.waTxt) : t.url;
 const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Ensaio corporativo');
 const ENS = trab.find(t => t.gal);
 lb.innerHTML = `<div class="lb-top"><h3>Ensaio corporativo<span>Aline Guimarães Centro Estético</span></h3><button type="button" class="lb-x">Fechar</button></div><div class="lb-rail">${ENS.gal.map(g=>`<img src="img/ensaio/${g}.webp" alt="Foto do ensaio corporativo" loading="lazy">`).join('')}</div><div class="lb-bot"><div class="nav"><button type="button" data-d="-1" aria-label="Foto anterior">←</button><button type="button" data-d="1" aria-label="Próxima foto">→</button></div><a href="${wa(ENS.waTxt)}" target="_blank" rel="noopener">Quero um ensaio assim ↗</a></div>`;
 document.body.appendChild(lb);
 const rail = lb.querySelector('.lb-rail');
 const fecha = () => { lb.classList.remove('on'); document.documentElement.style.overflow = ''; };
-grid.addEventListener('click', e => { if (e.target.closest('[data-abre]')) { lb.classList.add('on'); document.documentElement.style.overflow = 'hidden'; rail.scrollLeft = 0; lb.querySelector('.lb-x').focus(); } });
+const abreEnsaio = () => { lb.classList.add('on'); document.documentElement.style.overflow = 'hidden'; rail.scrollLeft = 0; lb.querySelector('.lb-x').focus(); };
+/* "Já tá na tomada": carrossel circular com os trabalhos; o da frente abre o link */
+const abrir = t => { if (t.gal) abreEnsaio(); else if (destino(t)) window.open(destino(t), '_blank', 'noopener'); };
+CircularCarousel(document.getElementById('tomadaPalco'), {
+  label: 'Trabalhos da Plug Produções', preset: 'cylinder', intro: 'rise', cardWidth: innerWidth > 900 ? 300 : 200, aspectRatio: 0.8, speed: 14,
+  captions: true, captionSpace: innerWidth > 600 ? 210 : 230, fadeColor: '#F4EEE6',
+  items: trab.map(t => ({ src: t.capa, pos: t.pos, alt: t.n, title: t.n, t })),
+  renderCaption: ({ t }) => `<span class="cat">${esc(t.cat || 'Plug Produções')}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p>` +
+    (t.gal ? `<button type="button" class="ver" data-ensaio>${esc(t.ver)} <b>&nbsp;${t.gal.length} fotos</b></button>` : destino(t) ? `<a class="ver" href="${esc(destino(t))}" target="_blank" rel="noopener">${esc(t.ver || 'Ver no ar ↗')}</a>` : `<span class="st">${esc(t.st || '')}</span>`),
+  onActiveClick: ({ t }) => abrir(t)
+});
+document.getElementById('tomadaPalco').addEventListener('click', e => { if (e.target.closest('[data-ensaio]')) abreEnsaio(); });
 lb.querySelector('.lb-x').onclick = fecha;
 lb.addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
 lb.querySelector('.nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) rail.scrollBy({left: +b.dataset.d * rail.clientWidth * .6, behavior:'smooth'}); });
