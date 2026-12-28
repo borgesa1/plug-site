@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--cr:#F4EEE6;--pr:#111010;--lima:#DCF21C;--lar:#FF5316;--lil:#D48CF2;--cz:#2a2827;--w:'Archivo',system-ui,sans-serif}
+:root{color-scheme:light;--cr:#FFFFFF;--pr:#000085;--lima:#FF00FE;--lar:#EC4125;--lil:#F80265;--azul:#303FBE;--cz:#1c1c6e;--w:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--cr);color:var(--pr);font:17px/1.55 var(--w);overflow-x:clip}
@@ -173,13 +173,14 @@ nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 .lista h3{font-size:clamp(22px,2.6vw,32px);text-transform:uppercase}
 .lista p{margin:0;opacity:.85}
 .lista em{font-style:normal;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
-.sock{width:56px;height:56px;overflow:visible}.sock .sp{stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:32px 32px}.sock .pmg{opacity:0;transform:scale(2.3);transform-origin:32px 32px;transition:transform .45s cubic-bezier(.2,.8,.3,1.15),opacity .3s}.lista a.mlig .pmg{opacity:1;transform:scale(1)}.lista a.mlig .pled{stroke:#DCF21C;filter:drop-shadow(0 0 4px #DCF21C);transition:stroke .2s .35s}.lista a.mlig{background:var(--c);color:var(--pr)}.p3m .sock .pmg{display:none}.p3m .lista a.lig{background:var(--c);color:var(--pr)}.liga .sp{animation:faisca .5s ease-out}.liga .o{animation:pulso .5s ease-out}@keyframes faisca{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}@keyframes pulso{40%{stroke-width:9}}.p3d .serv,.p3d .serv a{cursor:none}.p3d .lista a:hover,.p3d .lista a:focus-visible{background:#1c1a1a;color:inherit;padding-inline:12px}.p3d .lista a.lig{background:var(--c);color:var(--pr);padding-inline:12px}
+.sock{width:56px;height:56px;overflow:visible}.sock .sp{stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:32px 32px}.sock .pmg{opacity:0;transform:scale(2.3);transform-origin:32px 32px;transition:transform .45s cubic-bezier(.2,.8,.3,1.15),opacity .3s}.lista a.mlig .pmg{opacity:1;transform:scale(1)}.lista a.mlig .pled{stroke:#FF00FE;filter:drop-shadow(0 0 4px #FF00FE);transition:stroke .2s .35s}.lista a.mlig{background:var(--c);color:var(--pr)}.p3m .sock .pmg{display:none}.p3m .lista a.lig{background:var(--c);color:var(--pr)}.liga .sp{animation:faisca .5s ease-out}.liga .o{animation:pulso .5s ease-out}@keyframes faisca{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}@keyframes pulso{40%{stroke-width:9}}.p3d .serv,.p3d .serv a{cursor:none}.p3d .lista a:hover,.p3d .lista a:focus-visible{background:#1c1a1a;color:inherit;padding-inline:12px}.p3d .lista a.lig{background:var(--c);color:var(--pr);padding-inline:12px}
 .sock .o{fill:none;stroke:currentColor;stroke-width:4}.sock .f{fill:currentColor}
 @media(max-width:760px){.lista a{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}.sock{width:44px;height:44px;grid-row:span 3}.lista em{justify-self:start;margin-top:6px}}
 </style>
 <section class="serv" id="servicos"><div class="w">
+  <img class="hublogo" src="img/logo-plughub-branca.png" alt="Plug Hub" width="240">
   <h2>Escolha a tomada</h2>
-  <p class="sub">Passa o dedo ou o mouse e ela acende. Clicou, cai direto no nosso WhatsApp.</p>
+  <p class="sub">Social media, sites, sistemas e IA ficam com a Plug Hub. Vídeo e foto seguem com a Plug. Passa o dedo ou o mouse e ela acende. Clicou, cai direto no nosso WhatsApp.</p>
   <ul class="lista" id="lista"></ul>
 </div></section>
 
@@ -341,6 +342,9 @@ nav:not(.s) .btn{background:var(--lima);color:var(--pr)}
 footer{background:var(--pr);color:var(--cr);padding:44px 0;font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer .flogo{height:84px;width:auto;display:block}
+footer .flogos{display:flex;align-items:flex-start;gap:40px}
+footer .flogo.hub{height:64px}
+.hublogo{display:block;width:clamp(170px,18vw,240px);height:auto;margin-bottom:28px}
 footer a{text-decoration:none;font-weight:800;color:var(--lima)}
 @media(max-width:760px){.fim .w{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -349,8 +353,8 @@ footer a{text-decoration:none;font-weight:800;color:var(--lima)}
   <div class="row"><p>Conta a ideia do jeito que ela tá. A primeira conversa é por nossa conta.</p><a class="btn wa" data-msg="Oi, Plug! Bora ligar? Tenho uma ideia pra conversar.">Chamar no WhatsApp</a></div>
 </div></section>
 <footer><div class="w">
-  <img class="flogo" src="img/logo-plug.png" alt="Plug Produções">
-  <span>Plug Produções · Vazante, MG · © 2026</span>
+  <div class="flogos"><img class="flogo" src="img/logo-plug.png" alt="Plug Produções"><img class="flogo hub" src="img/logo-plughub-branca.png" alt="Plug Hub"></div>
+  <span>Plug Produções e Plug Hub · Vazante, MG · © 2026</span>
   <a href="https://instagram.com/plug.producoes">@plug.producoes</a>
 </div></footer>
 
@@ -394,14 +398,14 @@ const tick = (now) => {
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { requestAnimationFrame(tick); setInterval(() => { if (vis && performance.now() - mexeu > 5000) trocar(1); }, 4500); }
 
 const servs = [
-  {t:'Social media e tráfego', d:'Planejamento, roteiro, design, reels e anúncio pago no Meta, com leitura de dados todo mês.', tag:'todo mês', c:'#DCF21C'},
-  {t:'Vídeo e foto', d:'Filmes institucionais, casamentos, pré-wedding, shows, ensaios e reels com motion de cinema.', tag:'luz, câmera, venda', c:'#FF5316'},
-  {t:'Sites e sistemas', d:'Sites, landing pages e cardápios animados sob medida, rápidos e fáceis de atualizar.', tag:'sob medida', c:'#D48CF2'},
-  {t:'SaaS e apps', d:'Da ideia ao produto no ar: painel, login, pagamento recorrente e banco de dados na nuvem.', tag:'do MVP à escala', c:'#F4EEE6'},
-  {t:'IA e automação', d:'Diagnóstico de Instagram com IA, gerador de artes e fluxos que tiram trabalho repetido do seu time.', tag:'trabalha 24h', c:'#DCF21C'}
+  {t:'Social media e tráfego', d:'Planejamento, roteiro, design, reels e anúncio pago no Meta, com leitura de dados todo mês.', tag:'todo mês', c:'#FF00FE'},
+  {t:'Vídeo e foto', d:'Filmes institucionais, casamentos, pré-wedding, shows, ensaios e reels com motion de cinema.', tag:'luz, câmera, venda', c:'#EC4125'},
+  {t:'Sites e sistemas', d:'Sites, landing pages e cardápios animados sob medida, rápidos e fáceis de atualizar.', tag:'sob medida', c:'#F80265'},
+  {t:'SaaS e apps', d:'Da ideia ao produto no ar: painel, login, pagamento recorrente e banco de dados na nuvem.', tag:'do MVP à escala', c:'#FFFFFF'},
+  {t:'IA e automação', d:'Diagnóstico de Instagram com IA, gerador de artes e fluxos que tiram trabalho repetido do seu time.', tag:'trabalha 24h', c:'#FF00FE'}
 ];
-const sock = `<svg class="sock" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="32" cy="32" r="28"/><circle class="f" cx="22" cy="28" r="4.5"/><circle class="f" cx="42" cy="28" r="4.5"/><circle class="f" cx="32" cy="41" r="4.5"/><g class="sp"><path d="M32 0v-8M32 64v8M0 32h-8M64 32h8M9 9l-6-6M55 9l6-6M9 55l-6 6M55 55l6 6"/></g><g class="pmg"><path d="M32 52v40" stroke="#111010" stroke-width="13" stroke-linecap="round"/><path d="M32 52v40" stroke="#FF5316" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="32" r="25" fill="#171616" stroke="#F4EEE6" stroke-width="2.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2e2b2b" stroke-width="2"/><circle class="pled" cx="32" cy="32" r="14" fill="none" stroke="#3a3a2a" stroke-width="4"/><circle cx="32" cy="32" r="8" fill="#171616" stroke="#2e2b2b" stroke-width="2"/></g></svg>`;
-document.getElementById('lista').innerHTML = servs.map(s => `<li><a href="${wa('Oi, Plug! Quero saber mais sobre ' + s.t.toLowerCase() + '.')}" target="_blank" rel="noopener" style="--c:${s.c}">${sock}<h3>${s.t}</h3><p>${s.d}</p><em>${s.tag}</em></a></li>`).join('');
+const sock = `<svg class="sock" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="32" cy="32" r="28"/><circle class="f" cx="22" cy="28" r="4.5"/><circle class="f" cx="42" cy="28" r="4.5"/><circle class="f" cx="32" cy="41" r="4.5"/><g class="sp"><path d="M32 0v-8M32 64v8M0 32h-8M64 32h8M9 9l-6-6M55 9l6-6M9 55l-6 6M55 55l6 6"/></g><g class="pmg"><path d="M32 52v40" stroke="#111010" stroke-width="13" stroke-linecap="round"/><path d="M32 52v40" stroke="#EC4125" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="32" r="25" fill="#171616" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2e2b2b" stroke-width="2"/><circle class="pled" cx="32" cy="32" r="14" fill="none" stroke="#3a3a2a" stroke-width="4"/><circle cx="32" cy="32" r="8" fill="#171616" stroke="#2e2b2b" stroke-width="2"/></g></svg>`;
+document.getElementById('lista').innerHTML = servs.map(s => `<li><a href="${wa((s.t==='Vídeo e foto'?'Oi, Plug!':'Oi, Plug Hub!') + ' Quero saber mais sobre ' + s.t.replace(/^\S+/,w=>/^(SaaS|IA)$/.test(w)?w:w.toLowerCase()) + '.')}" target="_blank" rel="noopener" style="--c:${s.c}">${sock}<h3>${s.t}</h3><p>${s.d}</p><em>${s.tag}</em></a></li>`).join('');
 
 /* capas: pictogramas pretos sobre cor chapada, no espírito do pôster */
 const K = '#111010';
@@ -425,7 +429,7 @@ const trab = [
   {n:'DIO Insight Engine', cat:'SaaS e IA · 2026', f:'dev', d:'Raio-x de Instagram com IA: nota do perfil, comparação com concorrentes e estratégia pronta em PDF.', st:'Uso interno', art:'dio', capa:'img/tomada-dio.jpg'},
   {n:'DIO Creative', cat:'IA e automação · 2026', f:'dev', d:'Gerador de artes e carrosséis que nasce do relatório estratégico de cada cliente.', st:'Uso interno', art:'dioc', capa:'img/tomada-dioc.jpg'},
   {n:'Cardápio digital Branco Burger', cat:'Site e sistema · projeto conceito', f:'dev', d:'Cardápio animado criado pra Branco Burger com as fotos da Plug: o cliente monta o pedido, manda no WhatsApp e a loja recebe num painel próprio.', url:'https://www.plugproducoes.com.br/branco/', ver:'Ver o cardápio ↗', img:'img/cardapio.jpg', capa:'img/cardapio.jpg'},
-  {n:'Social media', cat:'Instagram, TikTok e tráfego pago', f:'social', d:'Roteiro, reels, design e anúncio pra marcas da região. Já levamos perfil de cerca de 5 mil pra quase 14 mil seguidores, com posts passando de 1 milhão de visualizações.', art:'phone', c:'#DCF21C', waTxt:'Oi, Plug! Quero um orçamento de social media pra minha empresa.', ver:'Pedir orçamento ↗', capa:'img/tomada-phone.jpg'},
+  {n:'Social media', cat:'Instagram, TikTok e tráfego pago', f:'social', d:'Roteiro, reels, design e anúncio pra marcas da região. Já levamos perfil de cerca de 5 mil pra quase 14 mil seguidores, com posts passando de 1 milhão de visualizações.', art:'phone', c:'#FF00FE', waTxt:'Oi, Plug Hub! Quero um orçamento de social media pra minha empresa.', ver:'Pedir orçamento ↗', capa:'img/tomada-phone.jpg'},
   {n:'Filmes de casamento', cat:'Vídeo', f:'audio', d:'Casamentos e pré-weddings contados como cinema, do making of à carta lida pela noiva.', img:'img/casamento.jpg', vid:'img/casamento.mp4', waTxt:'Oi, Plug! Quero saber sobre o filme do meu casamento. A data é ', ver:'Orçar meu casamento ↗', capa:'img/hero-v.jpg', pos:'50% 6%'},
   {n:'Branco Burger', cat:'Foto de produto', f:'audio', d:'Fotos de produto da hamburgueria pra cardápio, redes e delivery.', url:'https://www.instagram.com/p/DSYECeuCaba/', ver:'Ver no Instagram ↗', img:'img/burger.jpg', capa:'img/burger-sq.jpg'},
   {n:'Ensaios corporativos', cat:'Foto · Aline Guimarães Centro Estético', f:'audio', d:'Retratos da equipe e da marca pra site, redes e anúncios. Luz de estúdio, direção de pose e a cara de quem faz o negócio.', gal:['7229','7538','7208','7258','7300','7348'], waTxt:'Oi, Plug! Quero um ensaio corporativo pra minha empresa.', ver:'Ver o ensaio', capa:'img/ensaio/7538.webp', pos:'50% 20%'},
@@ -444,7 +448,7 @@ const abreEnsaio = () => { lb.classList.add('on'); document.documentElement.styl
 const abrir = t => { if (t.gal) abreEnsaio(); else if (destino(t)) window.open(destino(t), '_blank', 'noopener'); };
 CircularCarousel(document.getElementById('tomadaPalco'), {
   label: 'Trabalhos da Plug Produções', preset: 'cylinder', intro: 'rise', cardWidth: innerWidth > 900 ? 300 : 200, aspectRatio: 0.8, speed: 14,
-  captions: true, captionSpace: innerWidth > 600 ? 210 : 230, fadeColor: '#F4EEE6',
+  captions: true, captionSpace: innerWidth > 600 ? 210 : 230, fadeColor: '#FFFFFF',
   items: trab.map(t => ({ src: t.capa, pos: t.pos, alt: t.n, title: t.n, t })),
   renderCaption: ({ t }) => `<span class="cat">${esc(t.cat || 'Plug Produções')}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p>` +
     (t.gal ? `<button type="button" class="ver" data-ensaio>${esc(t.ver)} <b>&nbsp;${t.gal.length} fotos</b></button>` : destino(t) ? `<a class="ver" href="${esc(destino(t))}" target="_blank" rel="noopener">${esc(t.ver || 'Ver no ar ↗')}</a>` : `<span class="st">${esc(t.st || '')}</span>`),
@@ -457,9 +461,9 @@ lb.querySelector('.nav').addEventListener('click', e => { const b = e.target.clo
 
 const ic = {
   papo:'<path d="M4 8h36v22H18l-10 8v-8H4z" fill="currentColor"/>',
-  prop:'<rect x="10" y="4" width="24" height="36" fill="currentColor"/><path d="M15 14h14M15 21h14M15 28h8" stroke="#D48CF2" stroke-width="3"/>',
-  prod:'<circle cx="22" cy="22" r="18" fill="currentColor"/><path d="M17 13v18l15-9z" fill="#F4EEE6"/>',
-  ar:'<path d="M25 2L8 26h12l-3 16 18-25H23z" fill="#DCF21C"/>'
+  prop:'<rect x="10" y="4" width="24" height="36" fill="currentColor"/><path d="M15 14h14M15 21h14M15 28h8" stroke="#F80265" stroke-width="3"/>',
+  prod:'<circle cx="22" cy="22" r="18" fill="currentColor"/><path d="M17 13v18l15-9z" fill="#FFFFFF"/>',
+  ar:'<path d="M25 2L8 26h12l-3 16 18-25H23z" fill="#FF00FE"/>'
 };
 const passos = [
   ['papo','Papo','A primeira conversa é de graça. Você conta a ideia, a gente entende o negócio.'],
@@ -488,7 +492,7 @@ document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary
 </style>
 <svg class="jelly" id="jelly" viewBox="0 0 320 320" aria-hidden="true">
   <defs><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10"/></filter></defs>
-  <g filter="url(#goo)" fill="#FF5316"><ellipse id="j0" cx="160" cy="160"/><circle id="j1" cx="160" cy="160"/><circle id="j2" cx="160" cy="160"/><circle id="j3" cx="160" cy="160"/></g>
+  <g filter="url(#goo)" fill="#EC4125"><ellipse id="j0" cx="160" cy="160"/><circle id="j1" cx="160" cy="160"/><circle id="j2" cx="160" cy="160"/><circle id="j3" cx="160" cy="160"/></g>
 </svg>
 <script>
 {
