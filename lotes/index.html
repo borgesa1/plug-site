@@ -106,7 +106,7 @@ $('bs').innerHTML=L.map((l,i)=>`<article class="p"><img src="g${l.g}.webp" alt="
 <div class="d"><p class="l">Lote ${i+1}</p><h2>${l.n}</h2><dl><div><dt>Cabeças</dt><dd class="num">${l.q}</dd></div><div><dt>Peso médio</dt><dd class="num">${l.p} kg</dd></div><div><dt>Idade</dt><dd>${l.i}</dd></div><div><dt>Origem</dt><dd>${l.o}</dd></div></dl>${bt(i)}</div></article>`).join('');
 const B=$('bs'),P=[...document.querySelectorAll('.p')],I=P.map(p=>p.querySelector('img'));let at=0,tm;
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v)),PR=1.6;
-function poe(){const H=B.clientHeight,A=B.clientWidth,pe=innerWidth<=800,v=pe?4:5,c=pe?66:Math.max(76,Math.min(124,A*.082)),W=(pe?H:A)-5*(c+v);
+function poe(){const H=B.clientHeight,A=B.clientWidth,pe=innerWidth<=800,v=pe?4:5,c=pe?66:Math.round(Math.max(76,Math.min(124,A*.082))),W=(pe?H:A)-5*(c+v);
  B.style.setProperty('--c',c+'px');B.style.setProperty('--w',W+'px');
  P.forEach((p,i)=>{const l=L[i],on=i==at,x=i<=at?i*(c+v):(i-1)*(c+v)+W+v,m=I[i];
   p.style.transform=pe?`translate3d(0,${x}px,0)`:`translate3d(${x}px,0,0)`;
