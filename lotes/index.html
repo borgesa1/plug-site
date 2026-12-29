@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Exemplo de página de lotes</title><meta property="og:type" content="website"><meta property="og:url" content="https://www.plugproducoes.com.br/lotes/"><meta property="og:title" content="Veja o gado antes do leilão"><meta property="og:description" content="Exemplo de página de lotes criado pela Plug Produções."><meta property="og:image" content="https://www.plugproducoes.com.br/lotes/capa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script>if(location.pathname==="/lotes")location.replace("/lotes/"+location.search+location.hash)</script><base href="/lotes/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Exemplo de página de lotes de leilão de gado criado pela Plug Produções, com dados fictícios. Seis baias com foto se abrem no toque e mostram cada lote; embaixo há uma lista com filtro por sexo e peso, valor estimado e envio pelo WhatsApp. Visual em tijolo, verde e branco. Catálogo de leilão, gado de corte.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Z;font-weight:700;src:url(z700.woff2);font-display:swap}
+@font-face{font-family:W;font-weight:400;src:url(w400.woff2);font-display:swap}
+@font-face{font-family:W;font-weight:600;src:url(w600.woff2);font-display:swap}
+:root{color-scheme:light;--tij:#87301c;--tij2:#6c2414;--ver:#1f7d0e;--ver2:#176409;--cla:#8fe07c;--tin:#22130e;--cin:#5e514c;--lin:#d9d5d2;--g:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--tin);font:400 17px/1.5 W,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img{display:block}
+h1,h2,h3,.z{font-family:Z,Rockwell,Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+button,a,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+.num{font-variant-numeric:lining-nums tabular-nums}.z{font-variant-numeric:lining-nums}:focus-visible{outline:3px solid var(--tin);outline-offset:3px}.esc :focus-visible{outline-color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:8px;background:var(--ver);color:#fff;font-weight:600;text-decoration:none;transition:background .2s,transform .15s}
+.b:hover{background:var(--ver2)}.b:active{transform:scale(.97)}.b[aria-pressed=true]{background:#fff;color:var(--tin);box-shadow:inset 0 0 0 2px var(--tin)}
+.aviso{background:var(--tin);color:#fff;text-align:center;font-size:14.5px;line-height:1.35;padding:9px 16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<p class="aviso">Exemplo criado pela Plug Produções. O leilão, os lotes e os valores são fictícios.</p>
+
+<style>
+@media(min-width:801px){body.tem .d{bottom:100px}}
+#ab{background:var(--tij);color:#fff;min-height:calc(100svh - 40px);display:flex;flex-direction:column}
+.cab{padding:26px var(--g) 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
+.cab h1{font-size:clamp(40px,5.4vw,76px)}.cab p{font-size:18px;line-height:1.4}.cab .q b{display:block;font-size:20px}
+.baias{flex:1;position:relative;min-height:470px;background:var(--tij2);overflow:hidden;border-block:5px solid var(--tij2);--m:.95s cubic-bezier(.45,.05,.15,1)}
+/* cada baia tem sempre o tamanho aberto e só desliza; a seguinte cobre a anterior */
+.p{position:absolute;left:0;top:0;width:var(--w,70%);height:100%;overflow:hidden;background:var(--tij2);box-shadow:-5px 0 0 var(--tij2);will-change:transform;transition:transform var(--m)}
+.p img{position:absolute;left:0;top:0;max-width:none;object-fit:cover;will-change:transform;transition:transform var(--m)}
+.p::before{content:"";position:absolute;inset:0;z-index:1;background:var(--tin);opacity:.36;transition:opacity .6s}.p.on::before{opacity:0}.p:not(.on):hover::before{opacity:.12}
+.p::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(34,19,14,.92),rgba(34,19,14,.35) 38%,rgba(34,19,14,0) 62%);pointer-events:none}
+.baias.seco *,.baias.seco .p{transition:none!important}
+.p .abre{position:absolute;left:0;top:0;height:100%;width:var(--c);z-index:4}.p.on .abre{visibility:hidden}.p .abre:focus-visible{outline-offset:-6px}
+.p .n{position:absolute;z-index:3;left:0;width:var(--c);text-align:center;bottom:22px;font-size:58px;pointer-events:none;transition:opacity .35s .35s}.p.on .n{opacity:0;transition:opacity .2s}
+.d{position:absolute;z-index:3;left:32px;right:32px;bottom:30px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .22s,transform 0s .25s,visibility 0s .25s}
+.p.on .d{opacity:1;visibility:visible;transform:none;transition:opacity .5s .5s,transform .7s .5s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.d h2{font-size:clamp(36px,4.4vw,62px);margin-top:4px}.d .l{font-size:18px;font-weight:600;color:var(--cla)}
+.d dl{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 20px}.d dt{font-size:15px;color:#e9dcd7}.d dd{font-weight:600;font-size:20px;line-height:1.2}
+.d .b[aria-pressed=true]{box-shadow:none}.nm{display:none}
+@media(max-width:800px){
+ #ab{min-height:0}.cab{grid-template-columns:minmax(0,1fr);padding:22px 20px 20px}.cab h1{font-size:clamp(42px,12.4vw,64px)}
+ .baias{flex:none;height:790px;min-height:0;border-bottom:0}.p{width:100%;height:var(--w,430px);box-shadow:0 -4px 0 var(--tij2)}
+ .p .abre{width:100%;height:var(--c)}.p .n{left:20px;width:auto;bottom:auto;top:calc(var(--c)/2);transform:translateY(-50%);font-size:40px}
+ .nm{display:block;position:absolute;z-index:3;left:62px;top:calc(var(--c)/2);transform:translateY(-50%);font-weight:600;font-size:17px;pointer-events:none;transition:opacity .35s .35s}.p.on .nm{opacity:0;transition:opacity .2s}
+ .p::after{background:linear-gradient(0deg,rgba(34,19,14,.92),rgba(34,19,14,.35) 48%,rgba(34,19,14,0) 70%)}
+ .d{left:20px;right:20px;bottom:22px}.d h2{font-size:38px}.d dl{gap:6px 22px;margin:12px 0 16px}.d dd{font-size:18px}.d .b{width:100%}}
+</style>
+<section id="ab" class="esc" aria-label="Lotes do leilão">
+<div class="cab"><h1>Veja o gado antes do leilão</h1><p class="q"><b>Leilão Porteira Aberta</b>Sábado, 20 de março, às 10h</p></div>
+<div class="baias" id="bs"></div></section>
+
+<style>
+#li{padding:clamp(64px,8vw,112px) var(--g) clamp(72px,9vw,120px)}
+#li h2,#cm h2{font-size:clamp(38px,5vw,68px)}#li h2+p{margin-top:14px;color:var(--cin);font-size:19px;max-width:36em}
+.fi{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin:36px 0 10px;padding:24px 28px;background:#f3f1ef;border-radius:12px}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:46px;padding:8px 18px;border-radius:8px;background:#fff;font-weight:600;transition:background .2s,color .2s}.ch button:hover{background:#e6e1de}.ch [aria-pressed=true]{background:var(--tij)!important;color:#fff}
+.rot{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--tij);cursor:pointer}
+.r{display:grid;grid-template-columns:190px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:18px 32px;align-items:center;padding:18px 0;border-bottom:1px solid var(--lin)}
+.r .fo{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden}.r .fo img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.r:hover .fo img{transform:scale(1.05)}
+.r .fo b{position:absolute;left:0;top:0;min-width:42px;padding:7px 10px 8px;text-align:center;background:var(--tij);color:#fff;font-size:24px;border-radius:0 0 8px 0}
+.r h3{font-size:28px}.r p{color:var(--cin);font-size:16px;margin-top:5px}.r .b{min-width:164px}.r .v{white-space:nowrap;font-size:26px;letter-spacing:-.01em;line-height:1.1}
+.nota{font-size:15px;color:var(--cin);margin-top:20px}.vazio{padding:44px 0;font-size:19px}
+@media(max-width:900px){.fi{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}.ch button{flex:1}
+ .r{grid-template-columns:132px minmax(0,1fr);gap:12px 18px}.r .fo{grid-row:1;aspect-ratio:1}.r .t{grid-column:2}.r h3{font-size:25px}.r .b{grid-column:1/-1}.r .v{font-size:22px}}
+</style>
+<section id="li"><h2>Ache o seu lote</h2><p>Filtre pelo que você procura e veja quanto cada lote pode custar.</p>
+<div class="fi"><div class="ch" id="ch" role="group" aria-label="Mostrar"><button data-c="" aria-pressed="true">Todos</button><button data-c="Machos" aria-pressed="false">Machos</button><button data-c="Fêmeas" aria-pressed="false">Fêmeas</button></div>
+<div><label class="rot" for="pm"><span>Peso médio até</span><span class="num" id="pv"></span></label><input type="range" id="pm" min="200" max="460" step="10" value="460"></div>
+<div><label class="rot" for="kg"><span>Se o quilo sair a</span><span class="num" id="kv"></span></label><input type="range" id="kg" min="9" max="17" step="0.1" value="12.5"></div></div>
+<div id="ls" aria-live="polite"></div><p class="nota">Conta de exemplo, sem comissão nem frete. Os preços não são referência de mercado.</p></section>
+
+<style>
+#cm{background:var(--tij);color:#fff;padding:clamp(64px,8vw,112px) var(--g)}
+#cm ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin:clamp(32px,4vw,56px) 0}#cm h3{font-size:30px;margin-bottom:10px}#cm li p{font-size:18px;color:#f6e6e1}
+.ob{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;background:#fff;color:var(--tin);border-radius:14px;padding:clamp(24px,3.4vw,44px)}.ob p{font-size:19px;max-width:34em}.ob .b{min-height:58px;padding:12px 28px;font-size:18px}
+@media(max-width:800px){#cm ol{grid-template-columns:minmax(0,1fr)}.ob .b{width:100%;text-align:center}}
+footer{padding:26px var(--g) 110px;font-size:15px;color:var(--cin);display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
+.pil{position:fixed;z-index:20;left:50%;bottom:18px;transform:translate(-50%,140%);visibility:hidden;background:var(--tin);color:#fff;border-radius:12px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:20px;font-weight:600;white-space:nowrap;box-shadow:0 12px 32px rgba(34,19,14,.35);transition:transform .4s cubic-bezier(.2,.9,.3,1),visibility .4s}.pil.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:800px){.pil{left:12px;right:12px;transform:translateY(140%);justify-content:space-between}.pil.on{transform:none}}
+</style>
+<section id="cm" class="esc"><h2>O botão de lotes do seu site abre aqui</h2><ol>
+<li><h3>Vocês mandam</h3><p>Foto, vídeo e os dados de cada lote, pelo WhatsApp mesmo.</p></li>
+<li><h3>A gente monta</h3><p>A página sai com as cores da leiloeira e entra no botão que o comprador já conhece.</p></li>
+<li><h3>O comprador escolhe</h3><p>Ele separa os lotes no celular e a lista chega pronta para a sua equipe.</p></li></ol>
+<div class="ob"><p>Parte do gado só chega no dia? Dá para começar com os lotes já confirmados.</p><a class="b" id="fz" target="_blank" rel="noopener">Falar com a Plug</a></div></section>
+<footer><span>Plug Produções, Vazante, MG</span><span>Fotos: Pexels</span></footer>
+<div class="pil" id="pil" role="status"><span id="pn"></span><a class="b" id="pw" target="_blank" rel="noopener">Mandar minha lista</a></div>
+
+<script>
+const $=i=>document.getElementById(i),ZAP='https://wa.me/5534998331403?text=',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* s: qual lado da foto aparece com a baia aberta (0 esquerda, 1 direita). f e y: onde fica a cabeça do animal na foto, em %, para a baia fechada */
+const L=[
+ {n:'Garrotes anelorados',c:'Machos',q:120,p:285,i:'15 meses',o:'Unaí, MG',g:3,f:55,y:34,a:'Garrotes claros atrás de uma cerca de arame'},
+ {n:'Bois magros Nelore',c:'Machos',q:90,p:415,i:'30 meses',o:'Buritis, MG',g:1,f:62,y:25,a:'Bois Nelore no curral, com luz de fim de tarde'},
+ {n:'Novilhas Nelore',c:'Fêmeas',q:140,p:310,i:'19 meses',o:'Arinos, MG',g:2,f:40,y:40,a:'Grupo de Nelore no pasto, olhando para a câmera'},
+ {n:'Vacas com cria ao pé',c:'Fêmeas',q:60,p:430,i:'5 anos',o:'Paracatu, MG',g:4,f:72,y:36,s:.1,a:'Duas vacas Nelore com bezerros no pasto'},
+ {n:'Vacas para engorda',c:'Fêmeas',q:110,p:380,i:'6 anos',o:'Riachinho, MG',g:5,f:80,y:42,a:'Vacas espalhadas em um pasto alto'},
+ {n:'Novilhas prenhes',c:'Fêmeas',q:75,p:405,i:'28 meses',o:'Bonfinópolis de Minas, MG',g:6,f:66,y:35,s:.15,a:'Duas fêmeas Nelore vistas de perto'}];
+const br=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),lista=new Set();
+const bt=i=>`<button class="b" data-add="${i}" aria-pressed="${lista.has(i)}">${lista.has(i)?'Na sua lista':'Tenho interesse'}</button>`;
+
+/* baias */
+$('bs').innerHTML=L.map((l,i)=>`<article class="p"><img src="g${l.g}.webp" alt="${l.a}"><button class="abre" data-p="${i}" aria-label="Abrir lote ${i+1}, ${l.n}"></button><span class="n z" aria-hidden="true">${i+1}</span><span class="nm" aria-hidden="true">${l.n}</span>
+<div class="d"><p class="l">Lote ${i+1}</p><h2>${l.n}</h2><dl><div><dt>Cabeças</dt><dd class="num">${l.q}</dd></div><div><dt>Peso médio</dt><dd class="num">${l.p} kg</dd></div><div><dt>Idade</dt><dd>${l.i}</dd></div><div><dt>Origem</dt><dd>${l.o}</dd></div></dl>${bt(i)}</div></article>`).join('');
+const B=$('bs'),P=[...document.querySelectorAll('.p')],I=P.map(p=>p.querySelector('img'));let at=0,tm;
+const lim=(v,a,b)=>Math.min(b,Math.max(a,v)),PR=1.6;
+function poe(){const H=B.clientHeight,A=B.clientWidth,pe=innerWidth<=800,v=pe?4:5,c=pe?66:Math.max(76,Math.min(124,A*.082)),W=(pe?H:A)-5*(c+v);
+ B.style.setProperty('--c',c+'px');B.style.setProperty('--w',W+'px');
+ P.forEach((p,i)=>{const l=L[i],on=i==at,x=i<=at?i*(c+v):(i-1)*(c+v)+W+v,m=I[i];
+  p.style.transform=pe?`translate3d(0,${x}px,0)`:`translate3d(${x}px,0,0)`;
+  /* a foto cobre a baia aberta; fechada, desliza até a cabeça do animal */
+  const iw=pe?Math.max(A,W*PR):Math.max(W,H*PR),ih=pe?Math.max(W,A/PR):H;m.style.width=iw+'px';m.style.height=ih+'px';
+  if(pe){const tx=-lim(l.f/100*iw-A*.62,0,iw-A);m.style.transform=`translate3d(${on?-lim(l.f/100*iw-A/2,0,iw-A):tx}px,${on?-(ih-W)/2:-lim(l.y/100*ih-c/2,0,ih-c)}px,0)`}
+  else m.style.transform=`translate3d(${on?-(iw-W)*(l.s??.5):-lim(l.f/100*iw-c/2,0,iw-c)}px,0,0)`})}
+function abre(i){at=i;P.forEach((p,j)=>p.classList.toggle('on',i==j));poe()}
+function seco(f){B.classList.add('seco');f();B.offsetWidth;B.classList.remove('seco')}
+seco(()=>abre(0));new ResizeObserver(()=>seco(poe)).observe(B);
+/* passa uma vez pelos lotes depois que as fotos estão prontas; qualquer toque para */
+const para=()=>{clearInterval(tm);tm=-1};
+Promise.all(I.map(m=>m.decode().catch(()=>{}))).then(()=>{if(!calmo&&innerWidth>800&&tm!==-1)tm=setInterval(()=>{const n=(at+1)%6;abre(n);if(!n)para()},3600)});
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,para,{once:true,passive:true}));B.addEventListener('pointermove',para,{once:true});
+
+/* lista */
+let cat='';
+function pinta(){const k=+$('kg').value,m=+$('pm').value;$('kv').textContent='R$ '+br(k,2);$('pv').textContent=m>=460?'qualquer':m+' kg';
+ const r=L.map((l,i)=>[l,i]).filter(([l])=>(!cat||l.c==cat)&&l.p<=(m>=460?999:m));
+ $('ls').innerHTML=r.map(([l,i])=>{const t=l.q*l.p*k;return `<article class="r"><div class="fo"><img src="g${l.g}.webp" alt="" loading="lazy"><b class="z">${i+1}</b></div><div class="t"><h3>${l.n}</h3><p>${l.i}, de ${l.o}</p></div><div class="m"><span class="v z num">${l.q} cabeças</span><p>média de ${l.p} kg</p></div><div class="e"><span class="v z num">R$ ${t>=1e6?br(t/1e6,2)+' mi':br(t/1e3)+' mil'}</span><p>R$ ${br(l.p*k)} cada</p></div>${bt(i)}</article>`}).join('')||'<p class="vazio">Nenhum lote com esse filtro. Aumente o peso ou mostre todos.</p>'}
+$('kg').oninput=$('pm').oninput=pinta;
+$('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('ch').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));pinta()};pinta();
+
+document.addEventListener('click',e=>{const o=e.target.closest('[data-p]'),a=e.target.closest('[data-add]');
+ if(o){abre(+o.dataset.p)}
+ if(a){const i=+a.dataset.add,on=!lista.has(i);on?lista.add(i):lista.delete(i);document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>{b.setAttribute('aria-pressed',on);b.textContent=on?'Na sua lista':'Tenho interesse'});
+  const n=lista.size;$('pil').classList.toggle('on',n>0);document.body.classList.toggle('tem',n>0);$('pn').textContent=n==1?'1 lote':n+' lotes';
+  $('pw').href=ZAP+encodeURIComponent('Olá! Vi a página de exemplo de lotes e separei: '+[...lista].sort((x,y)=>x-y).map(j=>`lote ${j+1} (${L[j].n})`).join(', ')+'.')}});
+$('fz').href=ZAP+encodeURIComponent('Olá! Vi o exemplo da página de lotes e quero saber como ficaria para a nossa leiloeira.');
+</script></body></html>
