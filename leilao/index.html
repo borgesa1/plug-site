@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><script>if(location.pathname==="/leilao")location.replace("/leilao/"+location.search+location.hash)</script><base href="/leilao/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leilão Poeira: exemplo de página de leilão</title>
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.plugproducoes.com.br/leilao/"><meta property="og:title" content="Exemplo de página de leilão"><meta property="og:description" content="Lotes em tela cheia, vídeo e lista de interesse no WhatsApp. Criado pela Plug Produções."><meta property="og:image" content="https://www.plugproducoes.com.br/leilao/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Exemplo de página de leilão de gado criado pela Plug Produções, com dados fictícios. Abre com um vídeo de drone da boiada; depois a pessoa vê seis lotes em tela cheia, monta a lista dela, calcula quanto fica cada lote e participa de uma simulação do leilão ao vivo. Visual em azul-marinho e dourado. Catálogo de leilão, lances, gado de corte.">
+<style>
+@font-face{font-family:C;font-weight:800;src:url(c800.woff2);font-display:swap}
+@font-face{font-family:S;font-weight:400;src:url(s400.woff2);font-display:swap}
+@font-face{font-family:S;font-weight:600;src:url(s600.woff2);font-display:swap}
+:root{color-scheme:dark;--noite:#06182e;--mar:#0b2747;--osso:#f7f4ec;--po:#b4c0d0;--ouro:#e7bc53;--ouro2:#f3cd6c;--fio:#22405f;--g:max(20px,calc((100vw - 1280px)/2))}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:var(--osso);font:400 18px/1.5 S,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block}
+h1,h2,.big{font-family:C,Impact,sans-serif;font-weight:800;line-height:.84;letter-spacing:-.012em;text-wrap:balance}
+button,a,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 28px;border-radius:10px;background:var(--ouro);color:var(--noite);font-weight:600;font-size:18px;text-decoration:none;transition:background .2s,transform .2s}
+.b:hover{background:var(--ouro2)}.b:active{transform:scale(.97)}
+.b.v{color:var(--osso);background:rgba(6,24,46,.55);box-shadow:inset 0 0 0 1.5px rgba(244,238,230,.55)}.b.v:hover{background:rgba(6,24,46,.85)}
+.b[aria-pressed=true]{background:var(--osso);color:var(--noite);box-shadow:none}
+.aviso{background:var(--osso);color:var(--noite);text-align:center;font-size:15px;line-height:1.35;padding:9px 16px}
+
+/* abertura */
+#ab{position:relative}
+.palco{position:relative;height:calc(100svh - 40px);min-height:600px;overflow:hidden;background:var(--noite)}
+.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%}
+@media(max-width:800px){.palco video{object-position:50% 50%}}
+.palco::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 60%,rgba(6,24,46,.72),rgba(6,24,46,0) 70%);pointer-events:none}
+.topo{position:absolute;z-index:3;inset:0 0 auto;padding:24px var(--g);display:flex;justify-content:space-between;align-items:center}
+.topo b{font:800 34px/1 C,Impact,sans-serif;letter-spacing:0}.topo a{text-decoration:none;font-weight:600;padding:12px 0}.topo a:hover{text-decoration:underline;text-underline-offset:5px}
+.cena{position:absolute;z-index:2;right:var(--g);top:50%;width:min(560px,42vw);transform:translateY(-50%);will-change:opacity,transform}
+.cena h1,.cena .big{font-size:clamp(74px,min(9.6vw,15.5svh),158px)}
+.cena p.t{font-size:21px;margin:20px 0 24px;max-width:24em;color:#e6ebf2}
+.fat{display:flex;gap:40px;margin-top:26px}.fat b{display:block;font:800 clamp(56px,5.6vw,88px)/.9 C,Impact,sans-serif;color:var(--ouro)}.fat span{color:#e6ebf2}
+.pau{position:absolute;z-index:3;left:calc(var(--g) - 12px);bottom:20px;min-height:48px;padding:10px 12px;font-weight:600;font-size:16px}.pau:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:800px){
+ .palco::after{background:linear-gradient(0deg,rgba(6,24,46,.92) 10%,rgba(6,24,46,.5) 44%,rgba(6,24,46,0) 70%)}
+ .cena{left:20px;right:20px;width:auto;top:auto;bottom:64px;transform:none}.cena h1,.cena .big{font-size:clamp(72px,21.5vw,120px)}.cena p.t{font-size:19px;margin:16px 0 20px}.cena .b{width:100%}.fat{gap:30px;margin-top:20px}.pau{left:8px;bottom:8px}.topo{padding:18px 20px}
+}
+
+/* lotes */
+.lotes{position:relative;z-index:4}
+.lote{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--mar)}
+.lote .f{position:absolute;inset:0;will-change:transform}.lote .f img{width:100%;height:100%;object-fit:cover}
+.lote::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,24,46,.95) 3%,rgba(6,24,46,.55) 34%,rgba(6,24,46,0) 62%),linear-gradient(180deg,rgba(6,24,46,.35),rgba(6,24,46,0) 24%)}
+.lote .veu{position:absolute;inset:0;z-index:4;background:var(--noite);opacity:0;pointer-events:none}
+.inf{position:absolute;z-index:2;inset:auto var(--g) clamp(28px,6vh,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:end}
+.inf h2{font-size:clamp(62px,8.4vw,136px)}
+.inf dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 44px;font-size:17px;color:var(--po)}.inf dd{color:var(--osso);font-weight:600;font-size:22px;line-height:1.2}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+body.tem .inf{bottom:104px}body.sala-on .pil{transform:translate(-50%,140%);visibility:hidden}.inf{transition:bottom .35s}
+.brinco{position:absolute;z-index:3;top:-14px;right:calc(var(--g) + 10px);width:clamp(96px,11vw,150px);transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.brinco svg{display:block;width:100%}
+@media(max-width:800px){body.tem .inf{bottom:92px}.inf{grid-template-columns:minmax(0,1fr);gap:16px}body:not(.tem) .inf{bottom:26px}.inf h2{font-size:clamp(58px,17vw,96px)}.inf dl{grid-column:auto;gap:8px 26px;font-size:15.5px;order:2}.inf dd{font-size:19px}.ac{order:3}.ac .b{flex:1 1 150px;padding:10px 14px}.brinco{right:20px;width:88px}}
+
+/* conta */
+.sec{position:relative;z-index:5;padding:clamp(80px,10vw,150px) var(--g)}
+.sec>h2,.cab h2{font-size:clamp(66px,9vw,146px)}
+#conta{background:var(--osso);color:var(--noite);color-scheme:light}
+#conta .duas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);margin-top:clamp(32px,5vw,64px);align-items:end}
+.esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 34px}.esc button{min-height:60px;border-radius:10px;background:#e8e2d3;font:800 34px/1 C,Impact,sans-serif;transition:background .2s,color .2s}.esc button:hover{background:#dcd4c1}.esc [aria-pressed=true]{background:var(--noite);color:var(--ouro)}
+.rot{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--noite);margin:4px 0 0;cursor:pointer}
+.tot{font-family:C,Impact,sans-serif;font-weight:800;font-size:clamp(78px,13.4vw,212px);line-height:.8;letter-spacing:-.03em;white-space:nowrap}
+.res{color:#4b5b6e;margin-top:22px;font-size:19px;max-width:34em}
+.nota{font-size:15px;color:#4b5b6e;margin-top:14px}
+@media(max-width:800px){#conta .duas{grid-template-columns:minmax(0,1fr)}.tot{font-size:clamp(68px,20.5vw,130px)}}
+
+/* ao vivo */
+#vivo{background:var(--noite)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 60px;margin-bottom:clamp(30px,4vw,56px)}.cab p{max-width:25em;color:var(--po);font-size:19px}
+.sala{position:relative;border-radius:18px;overflow:hidden;background:var(--mar);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:600px}
+.tela{position:relative;overflow:hidden;background:#000}.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.tela .q{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 24px;background:linear-gradient(0deg,rgba(6,24,46,.9),rgba(6,24,46,0))}.tela .q b{display:block;font:800 clamp(40px,4.6vw,68px)/.9 C,Impact,sans-serif}
+.bate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(231,188,83,.92);color:var(--noite);opacity:0;visibility:hidden}.bate span{font:800 clamp(90px,14vw,230px)/.8 C,Impact,sans-serif;letter-spacing:-.02em;transform:rotate(-7deg)}
+.sala.vend .bate{opacity:1;visibility:visible}.sala.vend .bate span{animation:mar .42s cubic-bezier(.2,1.5,.4,1)}@keyframes mar{from{transform:rotate(-16deg) scale(2.1);opacity:0}to{transform:rotate(-7deg)}}
+.pain{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px}
+.lan{font:800 clamp(92px,10.4vw,164px)/.8 C,Impact,sans-serif;letter-spacing:-.025em;white-space:nowrap}.lan small{font:600 18px/1 S,sans-serif;letter-spacing:0;color:var(--po);margin-left:8px}
+.quem{font-size:19px;min-height:3em}.quem.eu{color:#f3cd6c;font-weight:600}
+.temp{height:8px;background:var(--fio);border-radius:9px;overflow:hidden}.temp i{display:block;height:100%;background:var(--osso);transform-origin:0 0}
+.hist{flex:1;display:flex;flex-direction:column;gap:9px;color:var(--po);font-size:16.5px;overflow:hidden;min-height:112px;max-height:150px}.hist li{display:flex;justify-content:space-between;gap:12px}.hist li:first-child{color:var(--osso);animation:sob .3s ease-out}@keyframes sob{from{transform:translateY(-12px);opacity:0}}
+.pain .b{width:100%;min-height:68px;font-size:21px}
+@media(max-width:900px){.sala{grid-template-columns:minmax(0,1fr)}.tela{height:62vw;min-height:230px}.pain{gap:14px}.quem{min-height:0}.lan{font-size:clamp(88px,26vw,150px)}}
+
+/* fim */
+#fim{background:var(--ouro);color:var(--noite);min-height:88svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#fim h2{font-size:clamp(76px,13vw,218px);max-width:7.2em}#fim p{font-size:21px;max-width:30em;margin:30px 0 32px;color:#2c3a47}#fim .b{background:var(--noite);color:var(--osso);align-self:flex-start}#fim .b:hover{background:var(--mar)}
+.pe{padding:26px var(--g);font-size:15px;color:var(--po);display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;position:relative;z-index:5;background:var(--noite)}
+.pil{position:fixed;z-index:20;left:50%;bottom:18px;transform:translate(-50%,140%);background:#fff;color:var(--noite);border-radius:12px;min-height:58px;padding:8px 10px 8px 22px;display:flex;align-items:center;gap:18px;font-weight:600;box-shadow:0 12px 34px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,.9,.3,1),visibility .4s;white-space:nowrap;visibility:hidden}.pil.on{transform:translate(-50%,0);visibility:visible}.pil .b{background:var(--noite);color:#fff;min-height:46px;padding:6px 18px;font-size:16.5px}
+@media(max-width:800px){.pil{left:14px;right:14px;transform:translateY(140%);justify-content:space-between}.pil.on{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<p class="aviso">Exemplo criado pela Plug Produções. O leilão, os lotes e os valores são fictícios.</p>
+
+<section id="ab" aria-label="Abertura"><div class="palco"><video id="vd" autoplay muted loop playsinline preload="auto" aria-label="Boiada vista de cima, andando por uma estrada de terra e levantando poeira"></video>
+<header class="topo"><b>Leilão Poeira</b><a href="#lotes">Ver os lotes</a></header>
+<div class="cena"><h1>A boiada já está na estrada</h1><p class="t">Sábado, 20 de março, às 17h. Venha ao recinto ou dê o lance pelo celular.</p><a class="b" href="#lotes">Ver os lotes</a><div class="fat"><p><b class="num" id="ct">1.240</b><span>cabeças</span></p><p><b>6</b><span>lotes</span></p></div></div>
+<button class="pau" id="pa">Pausar vídeo</button></div></section>
+
+<section class="lotes" id="lotes" aria-label="Lotes"></section>
+
+<section class="sec" id="conta"><h2>Quanto fica o lote?</h2><div class="duas"><div>
+<p class="rot"><span id="lq">Lote</span></p><div class="esc" id="esc" role="group" aria-labelledby="lq"></div>
+<label class="rot" for="rg"><span>Preço por quilo vivo</span><span class="num" id="pk"></span></label><input type="range" id="rg" min="9" max="16" step="0.1" value="12.4"></div>
+<div aria-live="polite"><p class="tot num" id="tt"></p><p class="res" id="rs"></p><p class="nota">Conta de exemplo, sem comissão nem frete. Os preços não são referência de mercado.</p></div></div></section>
+
+<section class="sec" id="vivo"><div class="cab"><h2>Agora é na pista</h2><p>Na hora do leilão, a página vira isto aqui. Comece e dispute um lote.</p></div>
+<div class="sala" id="sala"><div class="tela"><img id="vf" src="l1.webp" alt=""><div class="q"><b id="vn"></b><span id="vi"></span></div><div class="bate" aria-hidden="true"><span id="bt">Vendido</span></div></div>
+<div class="pain"><p class="lan num"><span id="vl"></span><small>R$ por kg</small></p><p class="quem" id="vq" aria-live="polite">A disputa é uma simulação. Nenhum lance é enviado.</p><div class="temp"><i id="vt"></i></div><ul class="hist" id="vh"></ul><button class="b" id="vb">Começar a disputa</button></div></div></section>
+
+<section class="sec" id="fim"><h2>Essa página pode ser do seu leilão</h2><p id="ft">A gente coloca os seus lotes, os seus vídeos e o WhatsApp da sua equipe. Quem está longe vê tudo antes de o martelo bater.</p><a class="b" id="fz" target="_blank" rel="noopener">Falar com a Plug no WhatsApp</a></section>
+<footer class="pe"><span>Plug Produções, Vazante, MG</span><span>Imagens: Pexels (vídeo de Ambam Gorilla)</span></footer>
+<div class="pil" id="pil" role="status"><span id="pn"></span><a class="b" id="pw" target="_blank" rel="noopener">Mandar minha lista</a></div>
+
+<script>
+const $=i=>document.getElementById(i),ZAP='https://wa.me/5534998331403?text=',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=[
+ {n:'Bois magros Nelore',q:180,p:402,i:'28 meses',o:'Paracatu, MG',a:'Bois Nelore no curral, com luz de fim de tarde'},
+ {n:'Novilhas Nelore',q:240,p:318,i:'20 meses',o:'Unaí, MG',a:'Grupo de animais Nelore no pasto, olhando para a câmera'},
+ {n:'Garrotes anelorados',q:310,p:296,i:'16 meses',o:'Guarda-Mor, MG',a:'Animais brancos atrás de uma cerca de arame'},
+ {n:'Vacas com cria ao pé',q:95,p:438,i:'5 anos',o:'Coromandel, MG',a:'Duas vacas Nelore com bezerros no pasto'},
+ {n:'Vacas para engorda',q:260,p:386,i:'6 anos',o:'Lagamar, MG',a:'Vacas espalhadas em um pasto alto'},
+ {n:'Novilhas prenhes',q:155,p:412,i:'30 meses',o:'Patos de Minas, MG',a:'Duas fêmeas Nelore vistas de perto'}];
+const br=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const total=L.reduce((s,l)=>s+l.q,0);
+
+/* lotes */
+$('lotes').innerHTML=L.map((l,i)=>`<article class="lote" id="lote${i+1}"><div class="f"><picture><source media="(max-width:800px) and (orientation:portrait)" srcset="l${i+1}m.webp"><img src="l${i+1}.webp" alt="${l.a}" ${i?'loading="lazy"':''}></picture></div>
+<div class="brinco" aria-hidden="true"><svg viewBox="0 0 120 168"><path d="M60 0V30" stroke="#f7f4ec" stroke-width="5"/><path fill="#e7bc53" fill-rule="evenodd" d="M44 22h32a10 10 0 0 1 10 9l4 25 18 12a18 18 0 0 1 8 15v65a18 18 0 0 1-18 18H22A18 18 0 0 1 4 148V83a18 18 0 0 1 8-15l18-12 4-25a10 10 0 0 1 10-9Zm16 10a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/><text x="60" y="146" text-anchor="middle" fill="#06182e" font-family="C,Impact" font-weight="800" font-size="86">${i+1}</text></svg></div>
+<div class="inf"><h2>${l.n}</h2><div class="ac"><button class="b" data-add="${i}" aria-pressed="false">Guardar lote</button><button class="b v" data-conta="${i}">Quanto fica?</button></div>
+<dl><div><dt>Cabeças</dt><dd class="num">${l.q}</dd></div><div><dt>Peso médio</dt><dd class="num">${l.p} kg</dd></div><div><dt>Idade</dt><dd>${l.i}</dd></div><div><dt>Origem</dt><dd>${l.o}</dd></div></dl></div><div class="veu"></div></article>`).join('');
+const cards=[...document.querySelectorAll('.lote')],bz=cards.map(c=>({e:c.querySelector('.brinco'),f:c.querySelector('.f'),v:c.querySelector('.veu'),a:0,w:0}));
+
+/* minha lista */
+const lista=new Set();
+function mostra(){const n=lista.size,ns=[...lista].sort((a,b)=>a-b);$('pil').classList.toggle('on',n>0);document.body.classList.toggle('tem',n>0);$('pn').textContent=n==1?'1 lote guardado':n+' lotes guardados';
+ $('pw').href=ZAP+encodeURIComponent('Olá! Vi a página de exemplo do leilão e guardei: '+ns.map(i=>`lote ${i+1} (${L[i].n})`).join(', ')+'.')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),c=e.target.closest('[data-conta]');
+ if(a){const i=+a.dataset.add,on=!lista.has(i);on?lista.add(i):lista.delete(i);a.setAttribute('aria-pressed',on);a.textContent=on?'Lote guardado':'Guardar lote';bz[i].w+=on?9:-4;pede();mostra()}
+ if(c){sel(+c.dataset.conta);$('conta').scrollIntoView({behavior:calmo?'auto':'smooth'})}});
+
+/* conta */
+let at=0,vis=0,ra;$('esc').innerHTML=L.map((l,i)=>`<button data-s="${i}" aria-label="Lote ${i+1}, ${l.n}">${i+1}</button>`).join('');
+$('esc').onclick=e=>{const b=e.target.closest('[data-s]');b&&sel(+b.dataset.s)};
+function calc(){const l=L[at],k=+$('rg').value,t=l.q*l.p*k;$('pk').textContent='R$ '+br(k,2);$('lq').textContent=`Lote ${at+1}: ${l.n}`;$('rs').textContent=`${l.q} cabeças com média de ${l.p} kg. Dá R$ ${br(l.p*k)} por cabeça.`;
+ cancelAnimationFrame(ra);const de=vis,t0=performance.now();(function r(n){const x=calmo?1:lim((n-t0)/420),z=1-(1-x)**3;vis=de+(t-de)*z;$('tt').textContent='R$ '+(vis>=1e6?br(vis/1e6,2)+' mi':br(vis/1e3)+' mil');x<1&&(ra=requestAnimationFrame(r))})(t0)}
+function sel(i){at=i;document.querySelectorAll('#esc button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));calc()}
+$('rg').oninput=calc;sel(0);
+
+/* abertura */
+const vd=$('vd'),pe=matchMedia('(max-width:800px) and (orientation:portrait)');function fonte(){const m=pe.matches?'-m':'';vd.poster='poster'+m+'.jpg';vd.src='boiada'+m+'.mp4';if(!calmo)vd.play().catch(()=>{})}pe.onchange=fonte;fonte();function rot(){$('pa').textContent=vd.paused?'Tocar vídeo':'Pausar vídeo'}vd.onplay=vd.onpause=rot;$('pa').onclick=()=>vd.paused?vd.play():vd.pause();
+if(calmo){vd.removeAttribute('autoplay');vd.pause()}else{const t0=performance.now();(function r(t){const x=lim((t-t0)/1800);$('ct').textContent=br(Math.round(total*(1-(1-x)**3)));x<1&&requestAnimationFrame(r)})(t0);let saiu=false;new IntersectionObserver(e=>{if(e[0].isIntersecting){if(saiu){saiu=false;vd.play().catch(()=>{})}}else if(!vd.paused){saiu=true;vd.pause()}}).observe(vd)}
+let ys=scrollY,ta=performance.now(),rodando=false;
+function pede(){if(!rodando){rodando=true;ta=performance.now();requestAnimationFrame(quadro)}}
+function quadro(t){const dt=Math.min(.05,(t-ta)/1000)||.016;ta=t;let vivo=false;const H=innerHeight;
+ const v=(scrollY-ys)/dt;ys=scrollY;
+ if(!calmo)cards.forEach((c,i)=>{const b=bz[i],r=c.getBoundingClientRect(),n=cards[i+1]?cards[i+1].getBoundingClientRect().top:$('conta').getBoundingClientRect().top;if(r.top>H||(r.top<=0&&n<=0)){b.a=b.w=0;return}
+  const e=lim(r.top/H),s=lim(1-n/H);b.f.style.transform=`translateY(${-e*18}%) scale(${1.02+.16*e+.05*s})`;b.v.style.opacity=s*.65;
+  b.w+=(lim(v*.02,-60,60)-b.a*46-b.w*2.6)*dt;b.a+=b.w*dt*1.4;b.a=lim(b.a,-26,26);b.e.style.transform=`rotate(${b.a}deg)`;if(Math.abs(b.a)>.05||Math.abs(b.w)>.1)vivo=true});
+ if(vivo)requestAnimationFrame(quadro);else rodando=false}
+addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);pede();
+
+/* ao vivo */
+const S=$('sala'),gente=['Comprador de Goiás','Comprador do Pará','Comprador de Patos de Minas','Comprador da Bahia','Comprador do recinto'];let vi=0,pr=0,eu=false,fimT=0,riv=0,on=false,tk;
+const DUR=6500;
+function poe(){const l=L[vi];$('vf').src=`l${vi+1}.webp`;$('vf').alt=l.a;$('vn').textContent=`Lote ${vi+1}. ${l.n}`;$('vi').textContent=`${l.q} cabeças, média de ${l.p} kg`;pr=10.8+vi*.25;$('vl').textContent=br(pr,2);$('vh').innerHTML='';$('vt').style.transform='scaleX(1)'}
+function lance(q,meu){pr=Math.round((pr+(meu?.1:Math.random()<.3?.2:.1))*100)/100;eu=meu;fimT=performance.now()+DUR;$('vl').textContent=br(pr,2);$('vq').className='quem'+(meu?' eu':'');$('vq').textContent=meu?'O lance é seu.':q+' está na frente.';const li=document.createElement('li');li.innerHTML=`<span>${q}</span><span class="num">R$ ${br(pr,2)}</span>`;$('vh').prepend(li);while($('vh').children.length>4)$('vh').lastChild.remove();riv=performance.now()+1500+Math.random()*3200}
+function comeca(){poe();S.classList.remove('vend');on=true;n=0;alv=4+Math.floor(Math.random()*4);lance(gente[vi%5],false);$('vb').textContent='Dar lance de mais R$ 0,10';clearInterval(tk);tk=setInterval(bat,80)}
+let n=0,alv=5;
+function bat(){const t=performance.now();$('vt').style.transform=`scaleX(${lim((fimT-t)/DUR)})`;if(t>riv&&n<alv){n++;let g;do g=gente[Math.floor(Math.random()*5)];while($('vh').firstChild&&$('vh').firstChild.firstChild.textContent==g);lance(g,false)}
+ if(t>fimT){on=false;clearInterval(tk);S.classList.add('vend');$('bt').textContent=eu?'É seu!':'Vendido';const l=L[vi];$('vq').textContent=eu?`Você levou o lote ${vi+1} por R$ ${br(l.q*l.p*pr/1e6,2)} mi, na simulação.`:`Lote ${vi+1} vendido a R$ ${br(pr,2)} por kg.`;vi=(vi+1)%6;$('vb').textContent='Ir para o lote '+(vi+1)}}
+$('vb').onclick=()=>{if(!on)comeca();else if(!eu)lance('Você',true);else $('vq').textContent='Calma, o lance já é seu.'};
+new IntersectionObserver(e=>{if(on&&!e[0].isIntersecting){clearInterval(tk);on=false;$('vq').className='quem';$('vq').textContent='A disputa parou quando você saiu daqui.';$('vb').textContent='Recomeçar a disputa'}},{threshold:0}).observe(S);
+new IntersectionObserver(e=>document.body.classList.toggle('sala-on',e[0].isIntersecting),{rootMargin:'-25% 0px'}).observe(S);
+poe();$('fz').href=ZAP+encodeURIComponent('Olá! Vi o exemplo da página de leilão e quero saber como ficaria para o nosso.');
+</script></body></html>
