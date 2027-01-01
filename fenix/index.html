@@ -41,7 +41,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </style>
 <div class="aviso">Prévia feita pela Plug Produções. A situação das unidades é só um exemplo.</div>
 <main><section id="cena"><div class="palco"><canvas id="c" aria-label="Maquete 3D do condomínio com as unidades. Para escolher sem o mapa, use os campos de quadra e unidade."></canvas>
-<video id="dr" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><script>(()=>{const v=document.getElementById('dr'),c=innerWidth<821?'-cel':'',q=matchMedia('(prefers-reduced-motion:reduce)').matches;v.poster=(q?'drone':'inicio')+c+'.jpg';v.src='drone'+c+'.mp4';if(!q)v.play().catch(()=>{})})()</script><div class="som" id="som"></div>
+<video id="dr" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><script>(()=>{const v=document.getElementById('dr'),c=innerWidth<821?'-cel':'',q=matchMedia('(prefers-reduced-motion:reduce)').matches;v.poster=(q?'drone':'inicio')+c+'.jpg?v=3';v.src='drone'+c+'.mp4?v=3';if(!q)v.play().catch(()=>{})})()</script><div class="som" id="som"></div>
 <img class="marca" id="marca" src="logo-claro.webp" alt="Condomínio Fênix">
 <div class="abre" id="abre"><h1>Construa ao lado da <em>Lapa Nova</em>, em Vazante</h1><p>Unidades de 358 a 593 m² em condomínio fechado, com a construção já liberada. Escolha a sua no mapa e venha conhecer.</p><a class="b" href="#mapa" id="ver">Escolher minha unidade</a></div>
 <div class="mapa" id="ui"><div class="topo"><h2><span>Toque em uma <em>unidade</em></span></h2><div class="qs" id="qs" role="group" aria-label="Quadras"></div><div class="leg"><b style="font-weight:600">Exemplo:</b><span style="--c:var(--livre)">Disponível</span><span style="--c:var(--res)">Reservada</span><span style="--c:var(--ven)">Vendida</span></div></div>
@@ -51,10 +51,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .fim{background:var(--areia);color:var(--esc);padding:clamp(56px,9vw,120px) clamp(18px,4.5vw,72px)}.fim>div{max-width:1240px;margin:auto;display:grid;gap:clamp(28px,5vw,80px);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end}@media(max-width:820px){.fim>div{grid-template-columns:minmax(0,1fr)}}.fim h2{font-size:clamp(44px,6.6vw,92px)}.fim .d{display:grid;gap:18px;justify-items:start;font-size:18px}.fim a.b{background:var(--terra);color:#fff}
 footer{background:var(--esc);padding:26px clamp(18px,4.5vw,72px);font-size:16px}footer div{max-width:1240px;margin:auto}
 </style>
-<section class="real"><video id="vi" muted loop playsinline preload="none" poster="visita.jpg" aria-label="Vista aérea do condomínio ao anoitecer, com as ruas iluminadas e a entrada"></video></section>
+<section class="real"><video id="vi" muted loop playsinline preload="none" poster="visita.jpg?v=3" aria-label="Vista aérea do condomínio ao anoitecer, com as ruas iluminadas e a entrada"></video></section>
 <section class="fim"><div><h2>O mapa mostra a unidade. A <em>visita</em> mostra o resto.</h2><div class="d"><img class="fl" src="logo.webp" alt="Condomínio Fênix" loading="lazy"><p>Na imagem acima, o Fênix como ele é hoje, com as ruas iluminadas. O condomínio fica na Rua Mário Dayrel, ao lado do Monumento Natural Estadual Lapa Nova.</p><a class="b" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20F%C3%AAnix%20e%20quero%20marcar%20uma%20visita%20para%20conhecer%20as%20unidades." target="_blank" rel="noopener">Marcar uma visita</a></div></div></section></main>
 <footer><div>Prévia da Plug Produções para apresentação. Não é o site oficial do condomínio. Desenho feito a partir do mapa de 2024, para conferir com a planta oficial.</div></footer>
 <script src="three.min.js"></script>
 <script src="lotes.js"></script>
-<script src="maquete.js?v=2"></script>
+<script src="maquete.js?v=3"></script>
 </body></html>
