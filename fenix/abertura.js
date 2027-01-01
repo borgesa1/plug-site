@@ -10,14 +10,14 @@ function mede(){const b=palco.getBoundingClientRect();W=b.width;H=b.height;const
  S=serra-(topo+900*es*.066);palco.style.setProperty('--serra',serra+'px');ult=''}
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 let antes=0;function quadro(t){const dt=Math.min(60,t-antes||16);antes=t;const a=Math.min(1,Math.max(0,-cena.getBoundingClientRect().top/(cena.offsetHeight-H)));p+=(a-p)*(calmo?1:1-Math.exp(-dt/85));if(Math.abs(a-p)<.0003)p=a;ax+=(mx-ax)*.06;ay+=(my-ay)*.06;
- const q=p.toFixed(4)+ax.toFixed(3)+ay.toFixed(3);if(q!=ult&&p<.4){ult=q;k=1-sm(0,.145,p);const y=topo+S*k;terra.style.transform=`translate3d(${(ax*-9*k).toFixed(2)}px,${(y+ay*-5*k).toFixed(2)}px,0)`;$('alto').style.transform=`translate3d(0,${(-S*(1-k)).toFixed(1)}px,0)`;nome.style.transform=`translate3d(${(ax*6*k).toFixed(2)}px,${(serra-corpo*.865-(1-k)*(S-corpo*1.1-16)+ay*3*k).toFixed(2)}px,0)`;$('ave').style.opacity=1-sm(.03,.1,p);$('marca').style.opacity=sm(.09,.15,p)}
+ const pc=Math.min(p,.4),q=pc.toFixed(4)+ax.toFixed(3)+ay.toFixed(3);if(q!=ult){ult=q;k=1-sm(0,.145,p);const y=topo+S*k;terra.style.transform=`translate3d(${(ax*-9*k).toFixed(2)}px,${(y+ay*-5*k).toFixed(2)}px,0)`;$('alto').style.transform=`translate3d(0,${(-S*(1-k)).toFixed(1)}px,0)`;nome.style.transform=`translate3d(${(ax*6*k).toFixed(2)}px,${(serra-corpo*.865-(1-k)*(S-corpo*1.1-16)+ay*3*k).toFixed(2)}px,0)`;$('ave').style.opacity=1-sm(.03,.1,p);$('marca').style.opacity=sm(.09,.15,p)}
  requestAnimationFrame(quadro)}
 if(!calmo&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 mede();addEventListener('resize',()=>{if(palco.getBoundingClientRect().width!=W||W>820)mede()});requestAnimationFrame(quadro);
 /* entrada */
 let solta;const pronto=new Promise(r=>solta=r),espera=ms=>new Promise(r=>setTimeout(r,ms));
 if(calmo||scrollY>60)solta();else{palco.classList.add('entra');const img=terra.querySelector('img');
- Promise.race([Promise.all([document.fonts.load('40px Nome','FÊNIX'),document.fonts.load('40px Mao','C'),document.fonts.load('40px Titulo'),img.decode().catch(()=>{}),espera(1350)]),espera(5000)]).then(()=>{mede();palco.classList.remove('entra');palco.classList.add('vai');setTimeout(()=>{palco.classList.remove('vai');solta()},5000);setTimeout(solta,3700)});
+ Promise.race([Promise.all([document.fonts.load('40px Nome','FÊNIX'),document.fonts.load('40px Mao','C'),document.fonts.load('40px Titulo'),img.decode().catch(()=>{}),espera(1350)]),espera(5000)]).then(()=>{mede();palco.classList.remove('entra');palco.classList.add('vai');setTimeout(()=>{palco.classList.remove('vai');solta()},5800);setTimeout(solta,4500)});
  ['wheel','touchmove','keydown'].forEach(n=>addEventListener(n,()=>setTimeout(solta,300),{once:true,passive:true}))}
 $('ver').onclick=e=>{e.preventDefault();solta();const v=setInterval(()=>{if($('ver').dataset.ok){clearInterval(v);$('ver').click()}},80)};
 return{pronto}})();
