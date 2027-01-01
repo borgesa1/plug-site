@@ -26,7 +26,7 @@ let ult=-1,p=0,antes=0,tocando=false,rolou=false;
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],crz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nor=a=>{const n=Math.hypot(...a);return a.map(v=>v/n)},mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const X=x=>(x-2403.5)*.01,Z=y=>(y-460)*.01;
 function pose(t){const z=KS.length-1,F0=KS[z][0];if(t>F0)t=Math.max(LACO,2*F0-t);const i=Math.min(z-1,Math.floor(t/.5)),u=Math.min(1,(t-KS[i][0])/(KS[i+1][0]-KS[i][0])),k=KS[i].map((v,n)=>v+(KS[i+1][n]-v)*u),[,x,y,zz,a,b,r]=k,f=[-Math.cos(a)*Math.cos(b),-Math.sin(b),Math.sin(a)*Math.cos(b)],R=nor(crz(f,[0,1,0])),K=crz(R,f);return[[x,y,zz],[x+f[0]*23,y+f[1]*23,zz+f[2]*23],K.map((v,n)=>v*Math.cos(r)-R[n]*Math.sin(r))]}
-function plano(v){const[c0,a0,u0]=pose(calmo?8:dr.currentTime||0),es=Math.max(W/520,H/900),xm=(rola.scrollLeft+W/2)/sc,ym=MY+(H/2-topo)/sc,d=F28*.01/sc,c=mix(c0,[X(xm),d,Z(ym)+.001],v),al=mix(a0,[X(xm),0,Z(ym)],v),up=mix(u0,[0,0,-1],v),f=nor(sub(al,c)),R=nor(crz(f,up)),K=crz(R,f);
+function plano(v){const[c0,a0,u0]=pose(14),es=Math.max(W/520,H/900),xm=(rola.scrollLeft+W/2)/sc,ym=MY+(H/2-topo)/sc,d=F28*.01/sc,c=mix(c0,[X(xm),d,Z(ym)+.001],v),al=mix(a0,[X(xm),0,Z(ym)],v),up=mix(u0,[0,0,-1],v),f=nor(sub(al,c)),R=nor(crz(f,up)),K=crz(R,f);
  const ang=Math.atan(H/2/(1175.13*es)),F=H/2/Math.tan(ang+(14*Math.PI/180-ang)*v),cx=W/2+((W-520*es)/2+60*es-W/2)*(1-v),cy=H/2,r1=f.map((w,i)=>cx*w+F*R[i]),r2=f.map((w,i)=>cy*w-F*K[i]),e=.01/V,o=[X(0)-c[0],-c[1],Z(MY)-c[2]],n=dot(f,o)||1,q=x=>(x/n).toFixed(9);
  voo.style.transform=`matrix3d(${[r1[0]*e,r2[0]*e,0,f[0]*e,r1[2]*e,r2[2]*e,0,f[2]*e,0,0,n,0,dot(r1,o),dot(r2,o),0,n].map(q)})`}
 const cor=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
@@ -41,7 +41,7 @@ function quadro(ag){const dt=Math.min(60,ag-antes||16);antes=ag;const top=cena.g
 dr.addEventListener('playing',()=>tocando=true);dr.onended=()=>{dr.currentTime=LACO;dr.play().catch(()=>{})};
 const tenta=()=>{if(!calmo&&!tocando)dr.play().catch(()=>{});if(!calmo&&perto&&vi.paused)vi.play().catch(()=>{})};let perto=false;['touchend','click'].forEach(n=>addEventListener(n,tenta,{passive:true}));
 new IntersectionObserver(e=>{perto=e[0].isIntersecting;if(perto){if(!vi.src)vi.src='visita.mp4?v=4';if(!calmo)vi.play().catch(()=>{})}else vi.pause()},{rootMargin:'300px'}).observe(vi);
-$('ver').onclick=e=>{e.preventDefault();scrollTo({top:cena.offsetTop+(cena.offsetHeight-H)*.78,behavior:calmo?'auto':'smooth'})};
+$('ver').dataset.ok=1;$('ver').onclick=e=>{e.preventDefault();scrollTo({top:cena.offsetTop+(cena.offsetHeight-H)*.78,behavior:calmo?'auto':'smooth'})};
 ficha();chips();destaca();mede();rola.scrollLeft=sel.c[0]*sc-W/2;document.fonts.ready.then(()=>{const m=(rola.scrollLeft+W/2)/sc;mede();rola.scrollLeft=m*sc-W/2});addEventListener('resize',()=>{if(innerWidth!=W){const m=(rola.scrollLeft+W/2)/sc;mede();rola.scrollLeft=m*sc-W/2}});
 requestAnimationFrame(quadro);
 }
