@@ -44,7 +44,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .som{background:linear-gradient(#120d0ae0,#120d0ab8 42%,#120d0a00 66%)}
 .topo{left:0;right:0;max-width:none;padding:10px 18px 10px;border-radius:0;gap:8px;z-index:2}.topo h2{font-size:28px;min-height:46px;padding-left:60px}
 .qs{align-items:center;gap:6px;overflow:visible}.qs span{font-size:15px;margin-right:4px}.qs button{flex:1;padding:0;min-height:44px}
-.leg{font-size:13.5px;gap:2px 12px}.leg span::before{margin-right:5px;width:12px;height:12px}
+.qs span{font-size:13.5px;margin:0 0 0 4px}.qs button{min-width:0}.qs .tudo{flex:1.5}.rot{position:absolute;inset:0;pointer-events:none;visibility:hidden}.rot button{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 10px;border-radius:7px;background:#fff;color:var(--esc);font-size:13.5px;font-weight:700;white-space:nowrap}.rot button::before{content:'';position:absolute;inset:-6px}.rot button:active{opacity:.8}.leg{font-size:13.5px;gap:2px 12px}.leg span::before{margin-right:5px;width:12px;height:12px}
 @media(max-width:380px){.leg{font-size:12px!important;gap:2px 8px!important}}
 .rola{position:absolute;left:0;right:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;visibility:hidden}.rola::-webkit-scrollbar{display:none}.rola:focus-visible{outline-offset:-3px}
 .chao{position:relative;background:url(base.webp?v=5) 0 0/100% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}.chao svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -57,7 +57,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </style>
 <div class="aviso">Prévia feita pela Plug Produções. A situação das unidades é só um exemplo.</div>
 <main><section id="cena"><div class="palco"><canvas id="c" aria-label="Maquete 3D do condomínio com as unidades. Para escolher sem o mapa, use os campos de quadra e unidade."></canvas>
-<video id="dr" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><script>(()=>{const v=document.getElementById('dr'),c=innerWidth<821?'-cel':'',q=matchMedia('(prefers-reduced-motion:reduce)').matches;v.poster=(q?'drone':'inicio')+c+'.jpg?v=5';v.src='drone'+c+'.mp4?v=5';if(!q)v.play().catch(()=>{})})()</script><div class="som" id="som"></div>
+<video id="dr" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><script>(()=>{const v=document.getElementById('dr'),c=innerWidth<821?'-cel':'',q=matchMedia('(prefers-reduced-motion:reduce)').matches;v.poster=(q?'drone':'inicio')+c+'.jpg?v=6';v.src='drone'+c+'.mp4?v=6';if(!q)v.play().catch(()=>{})})()</script><div class="som" id="som"></div>
 <img class="marca" id="marca" src="logo-claro.webp" alt="Condomínio Fênix">
 <div class="abre" id="abre"><h1>Construa ao lado da <em>Lapa Nova</em>, em Vazante</h1><p>Unidades de 358 a 593 m² em condomínio fechado, com a construção já liberada. Escolha a sua no mapa e venha conhecer.</p><a class="b" href="#mapa" id="ver">Escolher minha unidade</a></div>
 <div class="mapa" id="ui"><div class="topo"><h2><span>Toque em uma <em>unidade</em></span></h2><div class="qs" id="qs" role="group" aria-label="Quadras"></div><div class="leg"><b style="font-weight:600">Exemplo:</b><span style="--c:var(--livre)">Disponível</span><span style="--c:var(--res)">Reservada</span><span style="--c:var(--ven)">Vendida</span></div></div>
@@ -71,5 +71,5 @@ footer{background:var(--esc);padding:26px clamp(18px,4.5vw,72px);font-size:16px}
 <section class="fim"><div><h2>O mapa mostra a unidade. A <em>visita</em> mostra o resto.</h2><div class="d"><img class="fl" src="logo.webp" alt="Condomínio Fênix" loading="lazy"><p>Na imagem acima, o Fênix como ele é hoje, com as ruas iluminadas. O condomínio fica na Rua Mário Dayrel, ao lado do Monumento Natural Estadual Lapa Nova.</p><a class="b" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20F%C3%AAnix%20e%20quero%20marcar%20uma%20visita%20para%20conhecer%20as%20unidades." target="_blank" rel="noopener">Marcar uma visita</a></div></div></section></main>
 <footer><div>Prévia da Plug Produções para apresentação. Não é o site oficial do condomínio. Desenho feito a partir do mapa de 2024, para conferir com a planta oficial.</div></footer>
 <script src="lotes.js"></script>
-<script>for(const s of innerWidth<821?['three.min.js','celular3d.js']:['three.min.js','maquete.js']){const e=document.createElement('script');e.src=s+'?v=5';e.async=false;document.body.append(e)}</script>
+<script>for(const s of innerWidth<821?['three.min.js','celular3d.js']:['three.min.js','maquete.js']){const e=document.createElement('script');e.src=s+'?v=6';e.async=false;document.body.append(e)}</script>
 </body></html>
